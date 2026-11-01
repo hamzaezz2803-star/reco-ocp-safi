@@ -1,10 +1,9 @@
-// Recherche insensible à la casse et aux accents : « elfassi » trouve « El Fassi ».
+// Recherche insensible à la casse, aux accents et aux espaces : « elfassi » trouve « El Fassi ».
 export function normaliserTexte(texte: string): string {
   return texte
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")
-    .replace(/\s+/g, " ")
-    .trim()
+    .replace(/\s+/g, "")
     .toLowerCase();
 }
 

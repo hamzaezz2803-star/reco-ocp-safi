@@ -80,13 +80,15 @@ export function ModaleCollaborateur({ collaborateur, matriculesExistants, fermer
           {...proprietesChamp("matricule")}
           libelle="Matricule"
           autoComplete="off"
+          // Le focus va au premier champ modifiable à l'ouverture.
+          autoFocus={!estModification}
           readOnly={estModification}
           disabled={enCours || estModification}
         />
         {estModification && (
           <p className="-mt-2 text-xs text-texte-secondaire">Le matricule relie le collaborateur à son solde : il ne peut pas être modifié.</p>
         )}
-        <ChampTexte {...proprietesChamp("nom")} libelle="Nom" autoComplete="off" />
+        <ChampTexte {...proprietesChamp("nom")} libelle="Nom" autoComplete="off" autoFocus={estModification} />
         <ChampTexte {...proprietesChamp("prenom")} libelle="Prénom" autoComplete="off" />
         <ChampSelection
           {...proprietesChamp("service")}
