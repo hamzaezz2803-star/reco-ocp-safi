@@ -21,6 +21,9 @@
   --erreur-bordure: #fecdca;
   --debit: #1f5fae;
   --debit-doux: #e8f0fb;
+  --avertissement: #93370d;
+  --avertissement-fond: #fffaeb;
+  --avertissement-bordure: #fedf89;
   /* Séries des graphiques : paire validée pour le daltonisme (crédit vert, débit bleu). */
   --graphique-credit: #007a39;
   --graphique-debit: #2a78d6;
@@ -42,6 +45,9 @@
   --erreur-bordure: #5a231e;
   --debit: #8ab6f0;
   --debit-doux: #142338;
+  --avertissement: #fdb022;
+  --avertissement-fond: #2a1f08;
+  --avertissement-bordure: #6b4a0b;
   --graphique-credit: #2fa866;
   --graphique-debit: #3987e5;
 }
@@ -61,6 +67,9 @@
   --color-erreur-bordure: var(--erreur-bordure);
   --color-debit: var(--debit);
   --color-debit-doux: var(--debit-doux);
+  --color-avertissement: var(--avertissement);
+  --color-avertissement-fond: var(--avertissement-fond);
+  --color-avertissement-bordure: var(--avertissement-bordure);
   --color-graphique-credit: var(--graphique-credit);
   --color-graphique-debit: var(--graphique-debit);
   --font-sans: var(--font-geist-sans);
