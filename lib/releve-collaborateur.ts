@@ -2,8 +2,8 @@
 import type { CollaborateurPublic, Transaction, TypeTransaction } from "@/types";
 import { cleJour, dateDepuisCle } from "./dates";
 import { dateLocalePourExcel } from "./export-excel-styles";
-import { genererRapportExcel, type BlocInformations, type ColonneRapport } from "./export-excel";
-import { formaterDate, formaterDateHeure, libelleSource, libelleTypeTransaction } from "./format";
+import { genererRapportExcel, type BlocInformations, type ColonneRapport, type LigneInformation } from "./export-excel";
+import { formaterDate, formaterDateHeure, libelleOperation, libelleSource, libelleTypeTransaction } from "./format";
 
 // Colonnes d'un historique de transactions : réutilisables pour l'export de /admin/transactions.
 export const COLONNES_TRANSACTIONS: ColonneRapport<Transaction>[] = [
@@ -20,10 +20,47 @@ export const COLONNES_TRANSACTIONS: ColonneRapport<Transaction>[] = [
   { entete: "Référence", largeur: 24, valeur: (t) => t.reference },
   { entete: "Libellé", largeur: 32, valeur: (t) => t.libelle },
 ];
-// Les totaux s'affichent sous la colonne « Montant », libellé dans la colonne « Type ».
-const COLONNE_TOTAUX = 2;
+
+// Version remise au collaborateur : termes simples, sans source technique ni référence interne.
+const COLONNES_COLLABORATEUR: ColonneRapport<Transaction>[] = [
+  { entete: "Date", largeur: 18, format: "date", valeur: (t) => dateLocalePourExcel(t.date) },
+  {
+    entete: "Opération",
+    largeur: 16,
+    valeur: (t) => libelleOperation(t.type),
+    style: (t) => (t.type === "CREDIT" ? "credit" : "debit"),
+  },
+  { entete: "Libellé", largeur: 34, valeur: (t) => t.libelle },
+  { entete: "Montant", largeur: 16, format: "montant", valeur: (t) => t.montant },
+  { entete: "Solde après", largeur: 16, format: "montant", valeur: (t) => t.soldeApres },
+];
+
+type VersionReleve = "admin" | "collaborateur";
+
+// Les totaux s'affichent sous la colonne « Montant », leur libellé dans la colonne juste avant.
+const VERSIONS: Record<
+  VersionReleve,
+  { colonnes: ColonneRapport<Transaction>[]; colonneTotaux: number; totalCredit: string; totalDebit: string; filtres: Record<TypeTransaction | "", string> }
+> = {
+  admin: {
+    colonnes: COLONNES_TRANSACTIONS,
+    colonneTotaux: 2,
+    totalCredit: "Total crédité",
+    totalDebit: "Total débité",
+    filtres: { "": "Tous les types", CREDIT: "Crédits uniquement", DEBIT: "Débits uniquement" },
+  },
+  collaborateur: {
+    colonnes: COLONNES_COLLABORATEUR,
+    colonneTotaux: 3,
+    totalCredit: "Total rechargé",
+    totalDebit: "Total dépensé",
+    filtres: { "": "Toutes les opérations", CREDIT: "Rechargements uniquement", DEBIT: "Dépenses uniquement" },
+  },
+};
 
 export interface DonneesReleve {
+  // « collaborateur » pour le relevé téléchargé depuis l'espace collaborateur.
+  version: VersionReleve;
   collaborateur: CollaborateurPublic;
   solde: number;
   // Transactions déjà filtrées et triées comme à l'écran.
@@ -48,8 +85,6 @@ function libellePeriode(dateDebut: string, dateFin: string): string {
   return "Toutes les opérations";
 }
 
-const LIBELLES_FILTRE_TYPE = { "": "Tous les types", CREDIT: "Crédits uniquement", DEBIT: "Débits uniquement" };
-
 function blocCollaborateur(collaborateur: CollaborateurPublic): BlocInformations {
   return {
     titre: "Informations du collaborateur",
@@ -66,16 +101,23 @@ function blocCollaborateur(collaborateur: CollaborateurPublic): BlocInformations
   };
 }
 
-function blocResume({ solde, transactions, dateDebut, dateFin, type }: DonneesReleve): BlocInformations {
+function totaux(transactions: Transaction[], version: VersionReleve): LigneInformation[] {
+  const { totalCredit, totalDebit } = VERSIONS[version];
+  return [
+    { libelle: totalCredit, valeur: total(transactions, "CREDIT"), format: "montant", style: "credit" },
+    { libelle: totalDebit, valeur: total(transactions, "DEBIT"), format: "montant", style: "debit" },
+  ];
+}
+
+function blocResume({ version, solde, transactions, dateDebut, dateFin, type }: DonneesReleve): BlocInformations {
   return {
     titre: "Résumé",
     lignes: [
       { libelle: "Solde actuel", valeur: solde, format: "montant", style: "grand" },
       { libelle: "Période exportée", valeur: libellePeriode(dateDebut, dateFin) },
-      { libelle: "Type d'opérations", valeur: LIBELLES_FILTRE_TYPE[type] },
+      { libelle: "Type d'opérations", valeur: VERSIONS[version].filtres[type] },
       { libelle: "Nombre d'opérations", valeur: transactions.length },
-      { libelle: "Total crédité", valeur: total(transactions, "CREDIT"), format: "montant", style: "credit" },
-      { libelle: "Total débité", valeur: total(transactions, "DEBIT"), format: "montant", style: "debit" },
+      ...totaux(transactions, version),
     ],
   };
 }
@@ -91,18 +133,15 @@ export function nomFichierReleve(collaborateur: CollaborateurPublic): string {
 }
 
 export function exporterReleveCollaborateur(donnees: DonneesReleve): Promise<Blob> {
-  const { transactions } = donnees;
+  const { transactions, version } = donnees;
   return genererRapportExcel({
     titre: "Relevé de compte collaborateur",
     nomOnglet: "Relevé",
     blocs: [blocCollaborateur(donnees.collaborateur), blocResume(donnees)],
-    colonnes: COLONNES_TRANSACTIONS,
+    colonnes: VERSIONS[version].colonnes,
     lignes: transactions,
-    totaux: [
-      { libelle: "Total crédité", valeur: total(transactions, "CREDIT"), format: "montant", style: "credit" },
-      { libelle: "Total débité", valeur: total(transactions, "DEBIT"), format: "montant", style: "debit" },
-    ],
-    colonneTotaux: COLONNE_TOTAUX,
+    totaux: totaux(transactions, version),
+    colonneTotaux: VERSIONS[version].colonneTotaux,
     exportePar: donnees.exportePar,
   });
 }

@@ -31,7 +31,7 @@ export {
   modifierUtilisateur,
   reinitialiserMotDePasseUtilisateur,
 } from "./utilisateurs";
-export { getMesTransactions, getMonSolde } from "./espace-collaborateur";
+export { getMesTransactions, getMonCompte, getMonSolde } from "./espace-collaborateur";
 
 // Outil de démo réservé au super admin : remet les données fictives d'origine.
 // La session est conservée ; elle sera refusée si le compte n'existe plus dans ces données.

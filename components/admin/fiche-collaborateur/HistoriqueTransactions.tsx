@@ -54,6 +54,7 @@ export function HistoriqueTransactions({ collaborateur, solde, transactions }: P
       // Une période incohérente n'est pas appliquée à l'écran : elle ne figure donc pas dans le relevé.
       const periode = periodeInvalide(filtres) ? { dateDebut: "", dateFin: "" } : filtres;
       const fichier = await exporterReleveCollaborateur({
+        version: "admin",
         collaborateur,
         solde,
         transactions: lignes,

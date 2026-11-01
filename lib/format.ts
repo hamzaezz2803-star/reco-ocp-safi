@@ -73,6 +73,11 @@ export function libelleTypeTransaction(type: TypeTransaction): string {
   return type === "CREDIT" ? "Crédit" : "Débit";
 }
 
+// Termes de l'espace collaborateur, plus parlants que Crédit / Débit.
+export function libelleOperation(type: TypeTransaction): string {
+  return type === "CREDIT" ? "Rechargement" : "Dépense";
+}
+
 export function libelleSource(source: SourceTransaction): string {
   return source === "RECO" ? "RECO" : "Plateforme";
 }
