@@ -1,5 +1,5 @@
 import { Trash2 } from "lucide-react";
-import { formaterHeure, formaterMontant } from "@/lib/format";
+import { formaterHeure } from "@/lib/format";
 import { Bouton } from "@/components/ui/Bouton";
 import { Carte } from "@/components/ui/Carte";
 import { EtatVide } from "@/components/ui/EtatVide";
@@ -7,6 +7,13 @@ import { STYLES_REPONSE } from "./styleReponse";
 import type { EntreeJournal } from "./useJournalEnvois";
 
 const COLONNES = ["Heure", "transaction_id", "Matricule", "Montant", "Code HTTP", "Résultat"];
+
+// Toutes les décimales envoyées : un « 10,555 » refusé ne doit pas apparaître arrondi à « 10,56 ».
+const FORMAT_MONTANT_EXACT = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 10 });
+
+function montantEnvoye(montant: number | null): string {
+  return montant === null ? "Invalide" : `${FORMAT_MONTANT_EXACT.format(montant)} MAD`;
+}
 
 interface ProprietesJournalEnvois {
   entrees: EntreeJournal[];
@@ -51,7 +58,7 @@ export function JournalEnvois({ entrees, vider }: ProprietesJournalEnvois) {
                     <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs">{entree.transactionId || "(vide)"}</td>
                     <td className="px-3 py-2.5 tabular-nums">{entree.matricule || "(vide)"}</td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-right tabular-nums">
-                      {entree.montant === null ? "Invalide" : formaterMontant(entree.montant)}
+                      {montantEnvoye(entree.montant)}
                     </td>
                     <td className="px-3 py-2.5">
                       <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold ${style.badge}`}>
