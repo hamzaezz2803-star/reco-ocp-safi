@@ -4,14 +4,10 @@
 
 export type Devise = "MAD";
 
-export type Service =
-  | "Production"
-  | "Maintenance"
-  | "Logistique"
-  | "RH"
-  | "Sécurité"
-  | "Qualité"
-  | "Finance";
+// Liste de référence des services : sert au type, aux listes déroulantes et à la validation.
+export const SERVICES = ["Production", "Maintenance", "Logistique", "RH", "Sécurité", "Qualité", "Finance"] as const;
+
+export type Service = (typeof SERVICES)[number];
 
 export type TypeTransaction = "CREDIT" | "DEBIT";
 
@@ -85,6 +81,28 @@ export type NouveauCollaborateur = Pick<Collaborateur, "matricule" | "nom" | "pr
   Partial<Pick<Collaborateur, "actif">>;
 
 export type ModificationCollaborateur = Partial<Pick<Collaborateur, "nom" | "prenom" | "service" | "actif">>;
+
+// Ligne lue dans un fichier Excel : les valeurs sont brutes, l'API les valide.
+export interface LigneImportCollaborateur {
+  // Numéro de la ligne dans le fichier, pour le rapport d'erreurs.
+  numeroLigne: number;
+  matricule: string;
+  nom: string;
+  prenom: string;
+  service: string;
+}
+
+export interface ErreurImport {
+  numeroLigne: number;
+  matricule: string;
+  raison: string;
+}
+
+export interface RapportImport {
+  crees: number;
+  misAJour: number;
+  erreurs: ErreurImport[];
+}
 
 export type NouvelUtilisateur = Pick<Utilisateur, "email" | "nom" | "role" | "motDePasse">;
 

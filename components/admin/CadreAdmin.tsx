@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { useSidebarReduite } from "@/lib/useSidebarReduite";
+import { FournisseurNotifications } from "@/components/ui/notifications/ContexteNotifications";
 import { BarreLaterale } from "./BarreLaterale";
 import { EnTete } from "./EnTete";
 
@@ -22,20 +23,22 @@ export function CadreAdmin({ children }: { children: ReactNode }) {
   }, [menuOuvert]);
 
   return (
-    <div className="flex min-h-screen flex-1">
-      <BarreLaterale
-        ouverteSurMobile={menuOuvert}
-        fermer={fermerMenu}
-        reduite={reduite}
-        basculerReduite={basculerReduite}
-      />
-      {menuOuvert && (
-        <div aria-hidden className="fixed inset-0 z-30 bg-black/40 md:hidden" onClick={fermerMenu} />
-      )}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <EnTete menuOuvert={menuOuvert} ouvrirMenu={() => setMenuOuvert(true)} />
-        <main className="flex-1 p-4 md:p-6">{children}</main>
+    <FournisseurNotifications>
+      <div className="flex min-h-screen flex-1">
+        <BarreLaterale
+          ouverteSurMobile={menuOuvert}
+          fermer={fermerMenu}
+          reduite={reduite}
+          basculerReduite={basculerReduite}
+        />
+        {menuOuvert && (
+          <div aria-hidden className="fixed inset-0 z-30 bg-black/40 md:hidden" onClick={fermerMenu} />
+        )}
+        <div className="flex min-w-0 flex-1 flex-col">
+          <EnTete menuOuvert={menuOuvert} ouvrirMenu={() => setMenuOuvert(true)} />
+          <main className="flex-1 p-4 md:p-6">{children}</main>
+        </div>
       </div>
-    </div>
+    </FournisseurNotifications>
   );
 }

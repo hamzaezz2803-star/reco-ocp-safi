@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes } from "react";
 import { LoaderCircle } from "lucide-react";
 
-type VarianteBouton = "primaire" | "secondaire";
+type VarianteBouton = "primaire" | "secondaire" | "danger";
 
 interface ProprietesBouton extends ButtonHTMLAttributes<HTMLButtonElement> {
   variante?: VarianteBouton;
@@ -12,6 +12,8 @@ interface ProprietesBouton extends ButtonHTMLAttributes<HTMLButtonElement> {
 const STYLES_VARIANTE: Record<VarianteBouton, string> = {
   primaire: "bg-primaire text-primaire-texte hover:bg-primaire-survol",
   secondaire: "border border-bordure bg-surface text-texte hover:bg-primaire-doux",
+  // Texte couleur « surface » : blanc en clair, sombre en mode sombre, lisible sur les deux rouges.
+  danger: "bg-erreur text-surface hover:opacity-90",
 };
 
 export function Bouton({

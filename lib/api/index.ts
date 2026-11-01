@@ -19,6 +19,7 @@ export {
   modifierCollaborateur,
   reinitialiserMotDePasse,
 } from "./collaborateurs";
+export { importerCollaborateurs } from "./import-collaborateurs";
 export { getSolde, getSoldes } from "./soldes";
 export { getStats } from "./statistiques";
 export { crediter, debiter, getTransactions } from "./transactions";

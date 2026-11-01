@@ -1,8 +1,15 @@
-import type { CollaborateurPublic, ModificationCollaborateur, NouveauCollaborateur } from "@/types";
+import {
+  SERVICES,
+  type Collaborateur,
+  type CollaborateurPublic,
+  type ModificationCollaborateur,
+  type NouveauCollaborateur,
+  type Service,
+} from "@/types";
 import { exigerAdmin, trouverCollaborateur } from "./acces";
 import { ErreurApi } from "./erreurs";
 import { attendre, sansMotDePasseCollaborateur, texteNonVide } from "./outils";
-import { lireDonnees, modifierDonnees } from "./stockage";
+import { lireDonnees, modifierDonnees, type Donnees } from "./stockage";
 
 export async function getCollaborateurs(): Promise<CollaborateurPublic[]> {
   await attendre();
@@ -18,31 +25,40 @@ export async function getCollaborateur(matricule: string): Promise<Collaborateur
   return sansMotDePasseCollaborateur(trouverCollaborateur(donnees, matricule));
 }
 
+export function estServiceValide(valeur: string): valeur is Service {
+  return (SERVICES as readonly string[]).includes(valeur);
+}
+
 // Le nouveau collaborateur démarre avec un solde nul et son matricule comme mot de passe.
+// Partagé avec l'import Excel ; les champs doivent déjà être validés.
+export function creerCollaborateur(donnees: Donnees, nouveau: NouveauCollaborateur): Collaborateur {
+  const matricule = nouveau.matricule.trim();
+  const collaborateur: Collaborateur = {
+    matricule,
+    nom: nouveau.nom.trim(),
+    prenom: nouveau.prenom.trim(),
+    service: nouveau.service,
+    actif: nouveau.actif ?? true,
+    motDePasse: matricule,
+    doitChangerMotDePasse: true,
+    derniereConnexion: null,
+  };
+  donnees.collaborateurs.push(collaborateur);
+  donnees.soldes.push({ matricule, solde: 0, devise: "MAD", derniereMaj: new Date().toISOString() });
+  return collaborateur;
+}
+
 export async function ajouterCollaborateur(nouveau: NouveauCollaborateur): Promise<CollaborateurPublic> {
   await attendre();
   return modifierDonnees((donnees) => {
     exigerAdmin(donnees);
     const matricule = nouveau.matricule.trim();
-    const champsRemplis = [matricule, nouveau.nom, nouveau.prenom, nouveau.service].every(texteNonVide);
-    if (!champsRemplis) throw new ErreurApi("CHAMPS_INVALIDES");
+    const champsRemplis = [matricule, nouveau.nom, nouveau.prenom].every(texteNonVide);
+    if (!champsRemplis || !estServiceValide(nouveau.service)) throw new ErreurApi("CHAMPS_INVALIDES");
     if (donnees.collaborateurs.some((c) => c.matricule === matricule)) {
       throw new ErreurApi("MATRICULE_EXISTANT");
     }
-
-    const collaborateur = {
-      matricule,
-      nom: nouveau.nom.trim(),
-      prenom: nouveau.prenom.trim(),
-      service: nouveau.service,
-      actif: nouveau.actif ?? true,
-      motDePasse: matricule,
-      doitChangerMotDePasse: true,
-      derniereConnexion: null,
-    };
-    donnees.collaborateurs.push(collaborateur);
-    donnees.soldes.push({ matricule, solde: 0, devise: "MAD", derniereMaj: new Date().toISOString() });
-    return sansMotDePasseCollaborateur(collaborateur);
+    return sansMotDePasseCollaborateur(creerCollaborateur(donnees, nouveau));
   });
 }
 
