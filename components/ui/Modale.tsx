@@ -19,7 +19,11 @@ export function Modale({ ouverte, titre, fermer, children, pied }: ProprietesMod
   useEffect(() => {
     const element = dialogue.current;
     if (!element) return;
-    if (ouverte && !element.open) element.showModal();
+    if (ouverte && !element.open) {
+      element.showModal();
+      // Focus sur le premier champ saisissable, sinon le navigateur garde son choix par défaut.
+      element.querySelector<HTMLElement>("input:not([disabled]), select:not([disabled]), textarea:not([disabled])")?.focus();
+    }
     if (!ouverte && element.open) element.close();
   }, [ouverte]);
 
