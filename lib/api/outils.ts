@@ -34,10 +34,14 @@ export function texteNonVide(valeur: string | undefined): boolean {
   return valeur !== undefined && valeur.trim().length > 0;
 }
 
-export function sansMotDePasseCollaborateur({ motDePasse: _, ...reste }: Collaborateur): CollaborateurPublic {
-  return reste;
+export function sansMotDePasseCollaborateur(collaborateur: Collaborateur): CollaborateurPublic {
+  const copie: Partial<Collaborateur> = { ...collaborateur };
+  delete copie.motDePasse;
+  return copie as CollaborateurPublic;
 }
 
-export function sansMotDePasseUtilisateur({ motDePasse: _, ...reste }: Utilisateur): UtilisateurPublic {
-  return reste;
+export function sansMotDePasseUtilisateur(utilisateur: Utilisateur): UtilisateurPublic {
+  const copie: Partial<Utilisateur> = { ...utilisateur };
+  delete copie.motDePasse;
+  return copie as UtilisateurPublic;
 }
