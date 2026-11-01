@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
-/* Palette OCP : vert sobre, utilisée via les classes Tailwind (bg-primaire, text-texte...). */
+/* Palette OCP : vert sobre, utilisée via les classes Tailwind (bg-primaire, text-texte...).
+   Le thème est choisi par l'attribut data-theme de <html> (voir lib/theme.ts). */
 :root {
+  color-scheme: light;
   --fond: #f4f7f5;
   --surface: #ffffff;
   --texte: #17221c;
@@ -16,21 +18,20 @@
   --erreur-bordure: #fecdca;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fond: #0e1411;
-    --surface: #161f1a;
-    --texte: #e6eee9;
-    --texte-secondaire: #9aaba1;
-    --bordure: #2a3730;
-    --primaire: #34b86f;
-    --primaire-survol: #4cc883;
-    --primaire-texte: #08170f;
-    --primaire-doux: #12301f;
-    --erreur: #f97066;
-    --erreur-fond: #2c1412;
-    --erreur-bordure: #5a231e;
-  }
+:root[data-theme="sombre"] {
+  color-scheme: dark;
+  --fond: #0e1411;
+  --surface: #161f1a;
+  --texte: #e6eee9;
+  --texte-secondaire: #9aaba1;
+  --bordure: #2a3730;
+  --primaire: #34b86f;
+  --primaire-survol: #4cc883;
+  --primaire-texte: #08170f;
+  --primaire-doux: #12301f;
+  --erreur: #f97066;
+  --erreur-fond: #2c1412;
+  --erreur-bordure: #5a231e;
 }
 
 @theme inline {
