@@ -54,13 +54,13 @@ export function PageAccueil() {
       </div>
 
       <section aria-labelledby="titre-dernieres" className="rounded-xl border border-bordure bg-surface px-4 pt-4">
-        <div className="flex items-center justify-between gap-3">
-          <h2 id="titre-dernieres" className="font-semibold text-texte">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+          <h2 id="titre-dernieres" className="whitespace-nowrap font-semibold text-texte">
             Dernières opérations
           </h2>
           <Link
             href="/espace/historique"
-            className="inline-flex items-center gap-1 rounded-md text-sm font-medium text-primaire hover:underline focus-visible:outline-2 focus-visible:outline-primaire"
+            className="inline-flex items-center gap-1 whitespace-nowrap rounded-md text-sm font-medium text-primaire hover:underline focus-visible:outline-2 focus-visible:outline-primaire"
           >
             Voir tout l&apos;historique
             <ArrowRight className="size-4" aria-hidden />
