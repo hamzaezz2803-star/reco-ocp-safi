@@ -16,9 +16,16 @@
   --primaire-survol: #006b31;
   --primaire-texte: #ffffff;
   --primaire-doux: #e5f3eb;
+  /* États : succès (vert OCP), erreur, avertissement. */
+  --succes: #007a39;
+  --succes-fond: #e5f3eb;
+  --succes-bordure: #a6d9bb;
   --erreur: #b42318;
   --erreur-fond: #fef3f2;
   --erreur-bordure: #fecdca;
+  /* Ombres discrètes en clair. */
+  --ombre-legere: 0 1px 2px rgb(23 34 28 / 0.06);
+  --ombre-forte: 0 10px 30px -10px rgb(23 34 28 / 0.25);
   --debit: #1f5fae;
   --debit-doux: #e8f0fb;
   --avertissement: #93370d;
@@ -40,9 +47,15 @@
   --primaire-survol: #4cc883;
   --primaire-texte: #08170f;
   --primaire-doux: #12301f;
+  --succes: #34b86f;
+  --succes-fond: #12301f;
+  --succes-bordure: #1f5a37;
   --erreur: #f97066;
   --erreur-fond: #2c1412;
   --erreur-bordure: #5a231e;
+  /* En sombre, une ombre doit être plus marquée pour rester perceptible. */
+  --ombre-legere: 0 1px 2px rgb(0 0 0 / 0.4);
+  --ombre-forte: 0 12px 32px -8px rgb(0 0 0 / 0.6);
   --debit: #8ab6f0;
   --debit-doux: #142338;
   --avertissement: #fdb022;
@@ -62,6 +75,9 @@
   --color-primaire-survol: var(--primaire-survol);
   --color-primaire-texte: var(--primaire-texte);
   --color-primaire-doux: var(--primaire-doux);
+  --color-succes: var(--succes);
+  --color-succes-fond: var(--succes-fond);
+  --color-succes-bordure: var(--succes-bordure);
   --color-erreur: var(--erreur);
   --color-erreur-fond: var(--erreur-fond);
   --color-erreur-bordure: var(--erreur-bordure);
@@ -74,6 +90,27 @@
   --color-graphique-debit: var(--graphique-debit);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  /* Ombres : shadow-sm (cartes) et shadow-lg (modales, menus, notifications), suivent le thème. */
+  --shadow-sm: var(--ombre-legere);
+  --shadow-md: var(--ombre-legere);
+  --shadow-lg: var(--ombre-forte);
+  --shadow-xl: var(--ombre-forte);
+}
+
+/* Rayons de bordure de l'application : modestes, jamais en forme de pilule pour les boutons.
+   rounded-md : petits éléments (badges, options) ; rounded-lg : boutons et champs ;
+   rounded-xl : cartes et modales ; rounded-2xl : carte de solde mise en avant. */
+@theme {
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+}
+
+/* Focus clavier toujours visible, même sur un élément sans style de focus dédié. */
+:focus-visible {
+  outline: 2px solid var(--primaire);
+  outline-offset: 2px;
 }
 
 body {

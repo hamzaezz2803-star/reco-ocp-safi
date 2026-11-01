@@ -13,8 +13,8 @@ export const STYLES_REPONSE: Record<NatureReponse, StyleReponse> = {
   succes: {
     icone: CircleCheck,
     libelle: "Crédité",
-    carte: "border-primaire bg-primaire-doux",
-    badge: "bg-primaire-doux text-primaire",
+    carte: "border-succes-bordure bg-succes-fond",
+    badge: "bg-succes-fond text-succes",
   },
   dejaTraite: {
     icone: CircleAlert,

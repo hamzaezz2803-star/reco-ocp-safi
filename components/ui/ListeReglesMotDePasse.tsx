@@ -6,7 +6,7 @@ export function ListeReglesMotDePasse({ id, regles }: { id: string; regles: Regl
   return (
     <ul id={id} className="flex flex-col gap-1 text-sm" aria-label="Règles du mot de passe">
       {regles.map(({ libelle, respectee }) => (
-        <li key={libelle} className={`flex items-center gap-2 ${respectee ? "text-primaire" : "text-texte-secondaire"}`}>
+        <li key={libelle} className={`flex items-center gap-2 ${respectee ? "text-succes" : "text-texte-secondaire"}`}>
           {respectee ? <Check className="size-4 shrink-0" aria-hidden /> : <Circle className="size-4 shrink-0" aria-hidden />}
           <span>
             {libelle}

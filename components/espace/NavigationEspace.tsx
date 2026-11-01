@@ -4,14 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { estLienEspaceActif, LIENS_ESPACE } from "./liens-espace";
 
-// Mobile : barre fixe en bas de l'écran, à portée du pouce. Ordinateur : onglets dans l'en-tête.
-export function NavigationEspace({ position }: { position: "bas" | "haut" }) {
+// Mobile : barre fixe en bas de l'écran, à portée du pouce. Ordinateur : liste verticale de la barre latérale.
+export function NavigationEspace({ position }: { position: "bas" | "laterale" }) {
   const chemin = usePathname();
 
-  if (position === "haut") {
+  if (position === "laterale") {
     return (
-      <nav aria-label="Navigation de mon espace" className="hidden md:block">
-        <ul className="flex gap-1">
+      <nav aria-label="Navigation de mon espace">
+        <ul className="flex flex-col gap-1">
           {LIENS_ESPACE.map((lien) => {
             const actif = estLienEspaceActif(lien, chemin);
             const Icone = lien.icone;
@@ -20,11 +20,11 @@ export function NavigationEspace({ position }: { position: "bas" | "haut" }) {
                 <Link
                   href={lien.href}
                   aria-current={actif ? "page" : undefined}
-                  className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-primaire ${
+                  className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primaire ${
                     actif ? "bg-primaire-doux text-primaire" : "text-texte-secondaire hover:bg-primaire-doux hover:text-texte"
                   }`}
                 >
-                  <Icone className="size-4" aria-hidden />
+                  <Icone className="size-5 shrink-0" aria-hidden />
                   {lien.libelle}
                 </Link>
               </li>

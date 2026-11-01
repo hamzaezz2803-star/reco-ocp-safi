@@ -14,7 +14,7 @@ function Operation({ operation, heureSeule }: { operation: Transaction; heureSeu
     <li className="flex items-center gap-3 py-3">
       <span
         className={`flex size-10 shrink-0 items-center justify-center rounded-full ${
-          estRechargement ? "bg-primaire-doux text-primaire" : "bg-erreur-fond text-erreur"
+          estRechargement ? "bg-succes-fond text-succes" : "bg-erreur-fond text-erreur"
         }`}
       >
         <Icone className="size-5" aria-hidden />
@@ -26,7 +26,7 @@ function Operation({ operation, heureSeule }: { operation: Transaction; heureSeu
         </p>
       </div>
       {/* Signe + / − en plus de la couleur : le sens se lit sans distinguer le vert du rouge. */}
-      <p className={`whitespace-nowrap text-sm font-semibold tabular-nums ${estRechargement ? "text-primaire" : "text-erreur"}`}>
+      <p className={`whitespace-nowrap text-sm font-semibold tabular-nums ${estRechargement ? "text-succes" : "text-erreur"}`}>
         {estRechargement ? "+" : "−"} {formaterMontant(operation.montant)}
       </p>
     </li>

@@ -30,7 +30,7 @@ export function ListeNotifications({ notifications, retirer }: ProprietesListeNo
             role={estSucces ? "status" : "alert"}
             className="pointer-events-auto flex w-full items-start gap-3 rounded-lg border border-bordure bg-surface px-4 py-3 text-sm text-texte shadow-lg"
           >
-            <Icone className={`mt-0.5 size-5 shrink-0 ${estSucces ? "text-primaire" : "text-erreur"}`} aria-hidden />
+            <Icone className={`mt-0.5 size-5 shrink-0 ${estSucces ? "text-succes" : "text-erreur"}`} aria-hidden />
             <p className="flex-1">{message}</p>
             <button
               type="button"

@@ -10,7 +10,7 @@ export function BadgeTypeTransaction({ type }: { type: TypeTransaction }) {
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ${
-        estCredit ? "bg-primaire-doux text-primaire" : "bg-debit-doux text-debit"
+        estCredit ? "bg-succes-fond text-succes" : "bg-debit-doux text-debit"
       }`}
     >
       <Icone className="size-3.5" aria-hidden />
