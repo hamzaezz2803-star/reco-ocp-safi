@@ -44,22 +44,27 @@ function SqueletteFiche() {
 function ContenuFiche({ matricule }: { matricule: string }) {
   const { etat, appliquerDebit, appliquerCollaborateur } = useFicheCollaborateur(matricule);
 
-  if (etat.statut === "chargement") return <SqueletteFiche />;
+  // La fiche introuvable porte déjà son propre lien de retour.
   if (etat.statut === "introuvable") return <FicheIntrouvable matricule={matricule} />;
-  if (etat.statut === "erreur") return <MessageErreur message={etat.message} />;
 
-  const { collaborateur, solde, transactions } = etat.donnees;
   return (
-    <div className="flex flex-col gap-4 md:gap-6">
-      <EnTeteFiche collaborateur={collaborateur} />
-      <ActionsFiche
-        collaborateur={collaborateur}
-        solde={solde.solde}
-        apresDebit={appliquerDebit}
-        apresModification={appliquerCollaborateur}
-      />
-      <CarteSolde solde={solde} transactions={transactions} />
-      <HistoriqueTransactions matricule={matricule} transactions={transactions} />
+    <div className="flex flex-col gap-4">
+      <LienRetour />
+      {etat.statut === "chargement" && <SqueletteFiche />}
+      {etat.statut === "erreur" && <MessageErreur message={etat.message} />}
+      {etat.statut === "pret" && (
+        <div className="flex flex-col gap-4 md:gap-6">
+          <EnTeteFiche collaborateur={etat.donnees.collaborateur} />
+          <ActionsFiche
+            collaborateur={etat.donnees.collaborateur}
+            solde={etat.donnees.solde.solde}
+            apresDebit={appliquerDebit}
+            apresModification={appliquerCollaborateur}
+          />
+          <CarteSolde solde={etat.donnees.solde} transactions={etat.donnees.transactions} />
+          <HistoriqueTransactions matricule={matricule} transactions={etat.donnees.transactions} />
+        </div>
+      )}
     </div>
   );
 }
@@ -67,12 +72,6 @@ function ContenuFiche({ matricule }: { matricule: string }) {
 export function FicheCollaborateur() {
   const params = useParams<{ matricule: string }>();
   const matricule = decodeURIComponent(params.matricule);
-
-  return (
-    <div className="flex flex-col gap-4">
-      <LienRetour />
-      {/* Clé : une autre fiche repart d'un état de chargement neuf. */}
-      <ContenuFiche key={matricule} matricule={matricule} />
-    </div>
-  );
+  // Clé : une autre fiche repart d'un état de chargement neuf.
+  return <ContenuFiche key={matricule} matricule={matricule} />;
 }
