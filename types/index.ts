@@ -67,6 +67,9 @@ export interface Session {
   nom: string;
   // Présent uniquement pour une session admin.
   role?: RoleAdmin;
+  // Présents uniquement pour une session collaborateur, relus à chaque vérification de session.
+  prenom?: string;
+  doitChangerMotDePasse?: boolean;
 }
 
 // Versions sans mot de passe : les seules renvoyées aux pages.

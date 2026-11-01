@@ -7,7 +7,7 @@ const MESSAGES: Record<CodeErreur, string> = {
   COMPTE_DESACTIVE: "Ce compte est désactivé. Contactez votre administrateur.",
   MOT_DE_PASSE_INCORRECT: "Le mot de passe actuel est incorrect.",
   MOT_DE_PASSE_INVALIDE:
-    "Le mot de passe doit contenir au moins 8 caractères dont un chiffre, et être différent de l'ancien.",
+    "Le mot de passe doit contenir au moins 8 caractères dont une lettre et un chiffre, et être différent de l'ancien mot de passe et du matricule.",
   MATRICULE_INCONNU: "Aucun collaborateur ne correspond à ce matricule.",
   MATRICULE_EXISTANT: "Un collaborateur possède déjà ce matricule.",
   UTILISATEUR_INCONNU: "Cet administrateur n'existe pas.",

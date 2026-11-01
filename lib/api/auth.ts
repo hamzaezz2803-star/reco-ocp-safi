@@ -1,4 +1,4 @@
-import type { ResultatConnexion, Session } from "@/types";
+import type { Collaborateur, ResultatConnexion, Session } from "@/types";
 import { exigerAdmin, exigerCollaborateur } from "./acces";
 import { ErreurApi, estErreurApi } from "./erreurs";
 import { attendre, verifierNouveauMotDePasse } from "./outils";
@@ -33,11 +33,7 @@ export async function loginCollaborateur(matricule: string, motDePasse: string):
     if (!collaborateur.actif) throw new ErreurApi("COMPTE_DESACTIVE");
 
     collaborateur.derniereConnexion = new Date().toISOString();
-    const session: Session = {
-      type: "collaborateur",
-      id: collaborateur.matricule,
-      nom: `${collaborateur.prenom} ${collaborateur.nom}`,
-    };
+    const session = sessionCollaborateur(collaborateur);
     enregistrerSession(session);
     return { session, doitChangerMotDePasse: collaborateur.doitChangerMotDePasse };
   });
@@ -49,6 +45,8 @@ export async function logout(): Promise<void> {
 }
 
 // Renvoie null si le compte de la session n'existe plus ou a été désactivé.
+// Pour un collaborateur, l'obligation de changer de mot de passe est relue dans les données :
+// une réinitialisation faite par un admin s'applique donc dès la page suivante.
 export async function getSession(): Promise<Session | null> {
   await attendre();
   const session = lireSession();
@@ -56,9 +54,11 @@ export async function getSession(): Promise<Session | null> {
 
   try {
     const donnees = lireDonnees();
-    if (session.type === "admin") exigerAdmin(donnees);
-    else exigerCollaborateur(donnees);
-    return session;
+    if (session.type === "admin") {
+      exigerAdmin(donnees);
+      return session;
+    }
+    return sessionCollaborateur(exigerCollaborateur(donnees));
   } catch (erreur) {
     if (estErreurApi(erreur)) return null;
     throw erreur;
@@ -83,7 +83,20 @@ export async function changerMotDePasse(ancien: string, nouveau: string): Promis
     const collaborateur = exigerCollaborateur(donnees);
     if (collaborateur.motDePasse !== ancien) throw new ErreurApi("MOT_DE_PASSE_INCORRECT");
     verifierNouveauMotDePasse(ancien, nouveau);
+    // Le matricule est connu de tous : il ne peut pas servir de mot de passe.
+    if (nouveau === collaborateur.matricule) throw new ErreurApi("MOT_DE_PASSE_INVALIDE");
     collaborateur.motDePasse = nouveau;
     collaborateur.doitChangerMotDePasse = false;
+    enregistrerSession(sessionCollaborateur(collaborateur));
   });
+}
+
+function sessionCollaborateur(collaborateur: Collaborateur): Session {
+  return {
+    type: "collaborateur",
+    id: collaborateur.matricule,
+    nom: `${collaborateur.prenom} ${collaborateur.nom}`,
+    prenom: collaborateur.prenom,
+    doitChangerMotDePasse: collaborateur.doitChangerMotDePasse,
+  };
 }
