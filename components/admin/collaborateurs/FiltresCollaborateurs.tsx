@@ -13,7 +13,7 @@ export interface Filtres {
 export const FILTRES_INITIAUX: Filtres = { recherche: "", service: "", statut: "tous" };
 
 const OPTIONS_SERVICES = SERVICES.map((service) => ({ valeur: service, libelle: service }));
-const OPTIONS_STATUT = [
+export const OPTIONS_STATUT = [
   { valeur: "tous", libelle: "Tous les statuts" },
   { valeur: "actifs", libelle: "Actifs" },
   { valeur: "desactives", libelle: "Désactivés" },
