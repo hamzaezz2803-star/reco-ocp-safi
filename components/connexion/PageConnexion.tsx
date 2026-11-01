@@ -15,14 +15,14 @@ interface Onglet {
   icone: LucideIcon;
 }
 
-// Le collaborateur est le cas le plus fréquent : son onglet vient en premier.
 const ONGLETS: Onglet[] = [
-  { type: "collaborateur", libelle: "Collaborateur", icone: IdCard },
   { type: "admin", libelle: "Administrateur", icone: ShieldCheck },
+  { type: "collaborateur", libelle: "Collaborateur", icone: IdCard },
 ];
 
 export function PageConnexion() {
   const router = useRouter();
+  // Les collaborateurs sont les plus nombreux : leur onglet est ouvert par défaut.
   const [ongletActif, setOngletActif] = useState<TypeSession>("collaborateur");
 
   // Une personne déjà connectée est renvoyée directement vers son espace.
