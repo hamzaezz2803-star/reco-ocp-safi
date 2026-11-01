@@ -11,7 +11,7 @@ export interface Donnees {
 }
 
 // Changer la version invalide les données déjà enregistrées chez les testeurs.
-const CLE_DONNEES = "reco-solde:donnees:v2";
+const CLE_DONNEES = "reco-solde:donnees:v3";
 const CLE_SESSION = "reco-solde:session:v1";
 
 let donneesEnMemoire: Donnees = creerDonneesInitiales();

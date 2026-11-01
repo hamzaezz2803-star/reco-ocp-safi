@@ -1,8 +1,8 @@
 import type { Collaborateur, CollaborateurPublic, Utilisateur, UtilisateurPublic } from "@/types";
+import { respecteRegleMotDePasse } from "@/lib/mot-de-passe";
 import { ErreurApi } from "./erreurs";
 
 const DELAI_SIMULE_MS = 300;
-const LONGUEUR_MINIMALE_MOT_DE_PASSE = 8;
 
 // Simule la latence réseau pour que les pages gèrent déjà les états de chargement.
 export function attendre(): Promise<void> {
@@ -25,9 +25,7 @@ export function verifierMontant(montant: number): void {
 }
 
 export function verifierNouveauMotDePasse(ancien: string, nouveau: string): void {
-  if (nouveau.length < LONGUEUR_MINIMALE_MOT_DE_PASSE || nouveau === ancien) {
-    throw new ErreurApi("MOT_DE_PASSE_INVALIDE");
-  }
+  if (!respecteRegleMotDePasse(nouveau) || nouveau === ancien) throw new ErreurApi("MOT_DE_PASSE_INVALIDE");
 }
 
 export function texteNonVide(valeur: string | undefined): boolean {

@@ -55,6 +55,7 @@ export interface Utilisateur {
   nom: string;
   role: RoleAdmin;
   actif: boolean;
+  dateCreation: string;
   // En clair uniquement pour la démo : sera remplacé par un hash bcrypt côté serveur.
   motDePasse: string;
 }
@@ -186,4 +187,6 @@ export type CodeErreur =
   | "CHAMPS_INVALIDES"
   | "MONTANT_INVALIDE"
   | "SOLDE_INSUFFISANT"
-  | "ACTION_INTERDITE";
+  | "ACTION_INTERDITE"
+  | "AUTO_MODIFICATION_INTERDITE"
+  | "DERNIER_SUPER_ADMIN";

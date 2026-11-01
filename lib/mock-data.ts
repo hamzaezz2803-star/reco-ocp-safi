@@ -65,6 +65,7 @@ export const utilisateurs: Utilisateur[] = [
     nom: "Karim Benmoussa",
     role: "super_admin",
     actif: true,
+    dateCreation: "2025-01-06T08:30:00.000Z",
     motDePasse: "Admin123",
   },
   {
@@ -73,6 +74,7 @@ export const utilisateurs: Utilisateur[] = [
     nom: "Laila Ouahbi",
     role: "admin",
     actif: true,
+    dateCreation: "2025-03-17T09:15:00.000Z",
     motDePasse: "Admin123",
   },
 ];
