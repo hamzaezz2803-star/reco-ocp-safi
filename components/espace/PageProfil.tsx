@@ -9,6 +9,7 @@ import { Carte } from "@/components/ui/Carte";
 import { FormulaireMotDePasse, type ResultatChangement } from "@/components/ui/FormulaireMotDePasse";
 import { MessageErreur } from "@/components/ui/MessageErreur";
 import { Squelette } from "@/components/ui/Squelette";
+import { TitrePage } from "@/components/ui/TitrePage";
 import { useNotifications } from "@/components/ui/notifications/ContexteNotifications";
 
 function InformationsCompte({ compte }: { compte: CollaborateurPublic }) {
@@ -64,7 +65,7 @@ export function PageProfil() {
 
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="text-2xl font-semibold text-texte">Mon profil</h1>
+      <TitrePage>Mon profil</TitrePage>
       <Carte titre="Mes informations">
         {compte ? <InformationsCompte compte={compte} /> : <Squelette className="h-48 w-full" />}
         <p className="mt-3 text-xs text-texte-secondaire">Une information inexacte ? Contactez votre service RH.</p>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ReceiptText } from "lucide-react";
 import type { TransactionDetaillee } from "@/types";
 import { formaterDateHeure, formaterMontant, libelleSource } from "@/lib/format";
 import { BadgeTypeTransaction } from "@/components/admin/BadgeTypeTransaction";
@@ -52,7 +52,7 @@ export function DernieresTransactions({ transactions, chargement }: ProprietesDe
   if (!chargement && transactions.length === 0) {
     return (
       <Carte titre="Dernières transactions" action={<LienVoirTout />}>
-        <EtatVide message="Aucune transaction pour le moment." />
+        <EtatVide icone={ReceiptText} message="Aucune transaction pour le moment. Les rechargements RECO et les débits apparaîtront ici." />
       </Carte>
     );
   }

@@ -1,10 +1,12 @@
 "use client";
 
-import { ChevronDown, ChevronsUpDown, ChevronUp } from "lucide-react";
+import { useEffect } from "react";
+import { ChevronDown, ChevronsUpDown, ChevronUp, type LucideIcon } from "lucide-react";
 import type { ReactTable, RowData } from "@tanstack/react-table";
 import { EtatVide } from "@/components/ui/EtatVide";
 import { Pagination } from "@/components/ui/Pagination";
 import { Squelette } from "@/components/ui/Squelette";
+import { CartesMobiles, libelleColonne } from "./CartesMobiles";
 import type { FonctionnalitesTableau } from "./fonctionnalites";
 
 const LIGNES_SQUELETTE = 8;
@@ -15,29 +17,72 @@ interface ProprietesTableauDonnees<TData extends RowData> {
   chargement: boolean;
   // Message quand aucune ligne n'est affichée (liste vide ou filtres sans résultat).
   messageVide: string;
+  iconeVide?: LucideIcon;
   // Identifiants des colonnes de montants, alignées à droite.
   colonnesADroite?: string[];
   surClicLigne?: (ligne: TData) => void;
 }
 
-// Rendu commun des tableaux TanStack : en-têtes triables, squelettes, état vide et pagination.
+// Tri au doigt sur mobile : les en-têtes de colonnes ne sont pas affichés en mode cartes.
+function MenuTriMobile<TData extends RowData>({ table }: { table: ReactTable<FonctionnalitesTableau, TData> }) {
+  const colonnes = table.getAllLeafColumns().filter((colonne) => colonne.getCanSort());
+  const actuel = table.state.sorting[0];
+  const valeur = actuel ? `${actuel.id}:${actuel.desc ? "desc" : "asc"}` : "";
+
+  return (
+    <label className="flex items-center gap-2 text-sm text-texte-secondaire md:hidden">
+      Trier par
+      <select
+        value={valeur}
+        onChange={(evenement) => {
+          const [id, sens] = evenement.target.value.split(":");
+          table.setSorting(id ? [{ id, desc: sens === "desc" }] : []);
+        }}
+        className="flex-1 rounded-lg border border-bordure bg-surface px-2 py-2 text-texte focus:outline-2 focus:outline-primaire/30"
+      >
+        {colonnes.flatMap((colonne) => {
+          const libelle = libelleColonne(colonne.columnDef.header, colonne.id);
+          return [
+            <option key={`${colonne.id}:asc`} value={`${colonne.id}:asc`}>{`${libelle} (croissant)`}</option>,
+            <option key={`${colonne.id}:desc`} value={`${colonne.id}:desc`}>{`${libelle} (décroissant)`}</option>,
+          ];
+        })}
+      </select>
+    </label>
+  );
+}
+
+// Rendu commun des tableaux TanStack : tableau triable sur ordinateur, cartes sur mobile,
+// squelettes, état vide et pagination.
 export function TableauDonnees<TData extends RowData>({
   table,
   chargement,
   messageVide,
+  iconeVide,
   colonnesADroite = [],
   surClicLigne,
 }: ProprietesTableauDonnees<TData>) {
   const { pageIndex, pageSize } = table.state.pagination;
   const totalLignes = table.getPrePaginatedRowModel().rows.length;
+  const nombrePages = table.getPageCount();
   const colonnes = table.getAllLeafColumns();
 
-  if (!chargement && totalLignes === 0) return <EtatVide message={messageVide} />;
+  // Page lue dans l'URL devenue trop grande (ex. après un filtrage) : retour à la dernière page.
+  useEffect(() => {
+    if (!chargement && nombrePages > 0 && pageIndex >= nombrePages) table.setPageIndex(nombrePages - 1);
+  }, [chargement, nombrePages, pageIndex, table]);
+
+  if (!chargement && totalLignes === 0) return <EtatVide message={messageVide} icone={iconeVide} />;
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Défilement horizontal sur petit écran plutôt qu'un tableau écrasé. */}
-      <div className="-mx-4 overflow-x-auto sm:-mx-5">
+      {!chargement && <MenuTriMobile table={table} />}
+      <div className="md:hidden">
+        <CartesMobiles table={table} chargement={chargement} surClicLigne={surClicLigne} />
+      </div>
+
+      {/* Ordinateur : vrai tableau, avec défilement horizontal si la largeur manque. */}
+      <div className="-mx-4 hidden overflow-x-auto sm:-mx-5 md:block">
         <table className="w-full min-w-200 text-left text-sm">
           <thead className="text-xs text-texte-secondaire">
             {table.getHeaderGroups().map((groupe) => (
@@ -106,7 +151,7 @@ export function TableauDonnees<TData extends RowData>({
       {!chargement && (
         <Pagination
           pageIndex={pageIndex}
-          nombrePages={table.getPageCount()}
+          nombrePages={nombrePages}
           taillePage={pageSize}
           totalLignes={totalLignes}
           changerTaillePage={(taille) => table.setPageSize(taille)}

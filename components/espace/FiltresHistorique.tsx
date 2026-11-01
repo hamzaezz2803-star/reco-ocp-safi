@@ -13,7 +13,21 @@ export interface FiltresHistorique {
   type: TypeTransaction | "";
 }
 
-export const FILTRES_INITIAUX: FiltresHistorique = { periode: "ce-mois", dateDebut: "", dateFin: "", type: "" };
+// Paramètres d'URL de l'historique (valeurs par défaut absentes de l'URL).
+export const PARAMETRES_HISTORIQUE = { periode: "ce-mois", du: "", au: "", type: "" };
+
+const PERIODES: Periode[] = ["ce-mois", "mois-dernier", "trois-mois", "personnalisee"];
+const FORMAT_JOUR = /^\d{4}-\d{2}-\d{2}$/;
+
+// Les valeurs d'URL invalides (modifiées à la main) retombent sur les valeurs par défaut.
+export function lireFiltres(parametres: typeof PARAMETRES_HISTORIQUE): FiltresHistorique {
+  return {
+    periode: PERIODES.find((periode) => periode === parametres.periode) ?? "ce-mois",
+    dateDebut: FORMAT_JOUR.test(parametres.du) ? parametres.du : "",
+    dateFin: FORMAT_JOUR.test(parametres.au) ? parametres.au : "",
+    type: parametres.type === "CREDIT" || parametres.type === "DEBIT" ? parametres.type : "",
+  };
+}
 
 const OPTIONS_PERIODE = [
   { valeur: "ce-mois", libelle: "Ce mois-ci" },

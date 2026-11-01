@@ -1,9 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus, SearchX } from "lucide-react";
 import { useTable } from "@tanstack/react-table";
 import type { UtilisateurPublic } from "@/types";
+import { avecPremierePage, etatTableauUrl } from "@/lib/useEtatTableauUrl";
+import { useParametresUrl } from "@/lib/useParametresUrl";
 import { Bouton } from "@/components/ui/Bouton";
 import { Carte } from "@/components/ui/Carte";
 import { MessageErreur } from "@/components/ui/MessageErreur";
@@ -12,7 +14,7 @@ import { TableauDonnees } from "@/components/ui/tableau/TableauDonnees";
 import { useSessionCourante } from "@/components/protection/ContexteSession";
 import { creerColonnesUtilisateurs, type ActionsUtilisateur } from "./colonnesUtilisateurs";
 import { ConfirmationStatutUtilisateur } from "./ConfirmationStatutUtilisateur";
-import { BarreFiltresUtilisateurs, filtrerUtilisateurs, FILTRES_UTILISATEURS_INITIAUX, type FiltresUtilisateurs } from "./FiltresUtilisateurs";
+import { BarreFiltresUtilisateurs, filtrerUtilisateurs, lireFiltresUtilisateurs, PARAMETRES_UTILISATEURS } from "./FiltresUtilisateurs";
 import { ModaleUtilisateur } from "./ModaleUtilisateur";
 import { ReinitialisationMotDePasse } from "./ReinitialisationMotDePasse";
 import { useEnregistrementUtilisateur } from "./useEnregistrementUtilisateur";
@@ -24,13 +26,14 @@ type Fenetre =
   | { type: "motDePasse" | "statut"; utilisateur: UtilisateurPublic }
   | null;
 
-const ETAT_INITIAL = { pagination: { pageIndex: 0, pageSize: 10 }, sorting: [{ id: "nom", desc: false }] };
 const AUCUN_UTILISATEUR: UtilisateurPublic[] = [];
 
 export function PageUtilisateurs() {
   const { id: idConnecte } = useSessionCourante();
   const { utilisateurs, erreur, enregistrerUtilisateur } = useUtilisateurs();
-  const [filtres, setFiltres] = useState<FiltresUtilisateurs>(FILTRES_UTILISATEURS_INITIAUX);
+  // Recherche, filtres, tri et page vivent dans l'URL : retrouvés après un retour ou un rafraîchissement.
+  const [parametres, modifierParametres] = useParametresUrl(PARAMETRES_UTILISATEURS);
+  const filtres = useMemo(() => lireFiltresUtilisateurs(parametres), [parametres]);
   const [fenetre, setFenetre] = useState<Fenetre>(null);
   const fermer = () => setFenetre(null);
   const utilisateurEdite = fenetre?.type === "edition" ? fenetre.utilisateur : undefined;
@@ -52,7 +55,7 @@ export function PageUtilisateurs() {
     columns: colonnes,
     data: lignesFiltrees,
     getRowId: (utilisateur) => utilisateur.id,
-    initialState: ETAT_INITIAL,
+    ...etatTableauUrl(parametres, modifierParametres),
   });
 
   if (erreur) return <MessageErreur message={erreur} />;
@@ -66,10 +69,15 @@ export function PageUtilisateurs() {
             Ajouter un utilisateur
           </Bouton>
         </div>
-        <BarreFiltresUtilisateurs filtres={filtres} changer={(modif) => setFiltres((actuels) => ({ ...actuels, ...modif }))} />
+        <BarreFiltresUtilisateurs filtres={filtres} changer={(modif) => modifierParametres(avecPremierePage(modif))} />
       </div>
 
-      <TableauDonnees table={table} chargement={utilisateurs === null} messageVide="Aucun utilisateur ne correspond à votre recherche." />
+      <TableauDonnees
+        table={table}
+        chargement={utilisateurs === null}
+        messageVide="Aucun utilisateur ne correspond à votre recherche."
+        iconeVide={SearchX}
+      />
 
       {fenetre?.type === "edition" && (
         <ModaleUtilisateur

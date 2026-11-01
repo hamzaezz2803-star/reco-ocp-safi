@@ -1,8 +1,8 @@
-import { Search } from "lucide-react";
 import type { RoleAdmin, UtilisateurPublic } from "@/types";
 import { contientTexte } from "@/lib/recherche";
+import { ChampRecherche } from "@/components/ui/ChampRecherche";
 import { ChampSelection } from "@/components/ui/ChampSelection";
-import { OPTIONS_STATUT, type FiltreStatut } from "@/components/admin/collaborateurs/FiltresCollaborateurs";
+import { lireStatut, OPTIONS_STATUT, type FiltreStatut } from "@/components/admin/collaborateurs/FiltresCollaborateurs";
 
 export interface FiltresUtilisateurs {
   recherche: string;
@@ -10,7 +10,13 @@ export interface FiltresUtilisateurs {
   statut: FiltreStatut;
 }
 
-export const FILTRES_UTILISATEURS_INITIAUX: FiltresUtilisateurs = { recherche: "", role: "", statut: "tous" };
+// Paramètres d'URL de la page (valeurs par défaut absentes de l'URL).
+export const PARAMETRES_UTILISATEURS = { recherche: "", role: "", statut: "tous", tri: "nom", page: "1", taille: "10" };
+
+export function lireFiltresUtilisateurs(parametres: typeof PARAMETRES_UTILISATEURS): FiltresUtilisateurs {
+  const role = parametres.role === "admin" || parametres.role === "super_admin" ? parametres.role : "";
+  return { recherche: parametres.recherche, role, statut: lireStatut(parametres.statut) };
+}
 
 const OPTIONS_ROLE = [
   { valeur: "super_admin", libelle: "Super administrateurs" },
@@ -34,20 +40,13 @@ interface ProprietesBarreFiltres {
 export function BarreFiltresUtilisateurs({ filtres, changer }: ProprietesBarreFiltres) {
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_14rem_12rem]">
-      <div className="relative">
-        <label htmlFor="recherche-utilisateurs" className="sr-only">
-          Rechercher par nom ou email
-        </label>
-        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-texte-secondaire" aria-hidden />
-        <input
-          id="recherche-utilisateurs"
-          type="search"
-          value={filtres.recherche}
-          onChange={(evenement) => changer({ recherche: evenement.target.value })}
-          placeholder="Nom ou email"
-          className="w-full rounded-lg border border-bordure bg-surface py-2.5 pl-9 pr-3 text-base text-texte placeholder:text-texte-secondaire focus:border-primaire focus:outline-2 focus:outline-primaire/30"
-        />
-      </div>
+      <ChampRecherche
+        id="recherche-utilisateurs"
+        libelle="Rechercher par nom ou email"
+        placeholder="Nom ou email"
+        valeur={filtres.recherche}
+        changer={(recherche) => changer({ recherche })}
+      />
       <ChampSelection
         id="filtre-role"
         libelle="Filtrer par rôle"

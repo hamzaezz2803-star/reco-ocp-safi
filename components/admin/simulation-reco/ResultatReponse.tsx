@@ -1,4 +1,4 @@
-import { Repeat } from "lucide-react";
+import { Repeat, Send } from "lucide-react";
 import type { ReponseSimulee } from "@/lib/simulation-reco";
 import { Bouton } from "@/components/ui/Bouton";
 import { Carte } from "@/components/ui/Carte";
@@ -16,7 +16,7 @@ export function ResultatReponse({ reponse, enCours, renvoyer }: ProprietesResult
   if (!reponse) {
     return (
       <Carte titre="Réponse de l'API">
-        <EtatVide message="Envoyez un rechargement pour voir la réponse." />
+        <EtatVide icone={Send} message="Envoyez un rechargement pour voir la réponse." />
       </Carte>
     );
   }

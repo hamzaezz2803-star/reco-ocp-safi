@@ -1,14 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDownLeft, ShoppingBag } from "lucide-react";
+import { ArrowDownLeft, CalendarX, ShoppingBag } from "lucide-react";
 import type { Transaction, TypeTransaction } from "@/types";
 import { formaterMontant } from "@/lib/format";
+import { useParametresUrl } from "@/lib/useParametresUrl";
 import { Bouton } from "@/components/ui/Bouton";
 import { EtatVide } from "@/components/ui/EtatVide";
 import { MessageErreur } from "@/components/ui/MessageErreur";
+import { TitrePage } from "@/components/ui/TitrePage";
 import { BoutonReleve } from "./BoutonReleve";
-import { BarreFiltresHistorique, bornesPeriode, dansPeriode, FILTRES_INITIAUX, type FiltresHistorique } from "./FiltresHistorique";
+import {
+  BarreFiltresHistorique,
+  bornesPeriode,
+  dansPeriode,
+  lireFiltres,
+  PARAMETRES_HISTORIQUE,
+  type FiltresHistorique,
+} from "./FiltresHistorique";
 import { ListeOperations, SqueletteOperations } from "./ListeOperations";
 import { PetiteCarte } from "./PetiteCarte";
 import { useMonCompte } from "./useMonCompte";
@@ -22,7 +31,9 @@ function total(operations: Transaction[], type: TypeTransaction): number {
 
 export function PageHistorique() {
   const { compte, erreur } = useMonCompte();
-  const [filtres, setFiltres] = useState<FiltresHistorique>(FILTRES_INITIAUX);
+  // Période et type vivent dans l'URL : retrouvés après un retour ou un rafraîchissement.
+  const [parametres, modifierParametres] = useParametresUrl(PARAMETRES_HISTORIQUE);
+  const filtres = lireFiltres(parametres);
   const [nombreAffiche, setNombreAffiche] = useState(TAILLE_LOT);
 
   const bornes = bornesPeriode(filtres);
@@ -31,8 +42,8 @@ export function PageHistorique() {
   const dePeriode = (compte?.operations ?? []).filter((o) => dansPeriode(o, bornes));
   const affichables = filtres.type === "" ? dePeriode : dePeriode.filter((o) => o.type === filtres.type);
 
-  function changer(modification: Partial<FiltresHistorique>) {
-    setFiltres((actuels) => ({ ...actuels, ...modification }));
+  function changer({ periode, dateDebut, dateFin, type }: Partial<FiltresHistorique>) {
+    modifierParametres({ periode, du: dateDebut, au: dateFin, type });
     setNombreAffiche(TAILLE_LOT);
   }
 
@@ -40,7 +51,7 @@ export function PageHistorique() {
 
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="text-2xl font-semibold text-texte">Historique</h1>
+      <TitrePage>Historique</TitrePage>
       <BarreFiltresHistorique filtres={filtres} changer={changer} />
 
       <div className="grid grid-cols-2 gap-3">
@@ -56,7 +67,7 @@ export function PageHistorique() {
         {compte === null ? (
           <SqueletteOperations nombre={6} />
         ) : affichables.length === 0 ? (
-          <EtatVide message="Aucune opération sur cette période." />
+          <EtatVide icone={CalendarX} message="Aucune opération sur cette période. Essayez une autre période ou un autre type." />
         ) : (
           <>
             <ListeOperations operations={affichables.slice(0, nombreAffiche)} grouperParJour />

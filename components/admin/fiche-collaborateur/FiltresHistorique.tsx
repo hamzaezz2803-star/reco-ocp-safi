@@ -10,7 +10,20 @@ export interface FiltresHistorique {
   type: TypeTransaction | "";
 }
 
-export const FILTRES_HISTORIQUE_INITIAUX: FiltresHistorique = { dateDebut: "", dateFin: "", type: "" };
+// Paramètres d'URL de l'historique : période, type, tri (plus récent d'abord), page et taille.
+export const PARAMETRES_HISTORIQUE = { du: "", au: "", type: "", tri: "-date", page: "1", taille: "10" };
+
+const FORMAT_JOUR = /^\d{4}-\d{2}-\d{2}$/;
+
+// Les valeurs d'URL invalides (modifiées à la main) sont ignorées.
+export function lireFiltresHistorique(parametres: typeof PARAMETRES_HISTORIQUE): FiltresHistorique {
+  const type = parametres.type === "CREDIT" || parametres.type === "DEBIT" ? parametres.type : "";
+  return {
+    dateDebut: FORMAT_JOUR.test(parametres.du) ? parametres.du : "",
+    dateFin: FORMAT_JOUR.test(parametres.au) ? parametres.au : "",
+    type,
+  };
+}
 
 const OPTIONS_TYPE = [
   { valeur: "CREDIT", libelle: "Crédits" },

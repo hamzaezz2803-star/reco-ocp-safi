@@ -6,9 +6,11 @@ import { Bouton } from "@/components/ui/Bouton";
 import { Carte } from "@/components/ui/Carte";
 import { MessageErreur } from "@/components/ui/MessageErreur";
 import { contientTexte } from "@/lib/recherche";
+import { avecPremierePage, etatTableauUrl } from "@/lib/useEtatTableauUrl";
+import { useParametresUrl } from "@/lib/useParametresUrl";
 import type { ActionsLigne } from "./colonnesCollaborateurs";
 import { ConfirmationStatut } from "./ConfirmationStatut";
-import { FILTRES_INITIAUX, FiltresCollaborateurs, type Filtres } from "./FiltresCollaborateurs";
+import { FiltresCollaborateurs, lireStatut, PARAMETRES_COLLABORATEURS, type Filtres } from "./FiltresCollaborateurs";
 import { ImportCollaborateurs } from "./ImportCollaborateurs";
 import { ModaleCollaborateur } from "./ModaleCollaborateur";
 import { TableauCollaborateurs } from "./TableauCollaborateurs";
@@ -29,7 +31,12 @@ function filtrer(lignes: LigneCollaborateur[], { recherche, service, statut }: F
 
 export function PageCollaborateurs() {
   const { lignes, erreur, recharger, enregistrerLigne } = useCollaborateurs();
-  const [filtres, setFiltres] = useState<Filtres>(FILTRES_INITIAUX);
+  // Recherche, filtres, tri et page vivent dans l'URL : retrouvés après un retour ou un rafraîchissement.
+  const [parametres, modifierParametres] = useParametresUrl(PARAMETRES_COLLABORATEURS);
+  const filtres = useMemo<Filtres>(
+    () => ({ recherche: parametres.recherche, service: parametres.service, statut: lireStatut(parametres.statut) }),
+    [parametres],
+  );
   const [edition, setEdition] = useState<Edition>(null);
   const [aConfirmer, setAConfirmer] = useState<LigneCollaborateur | null>(null);
   const enregistrer = useEnregistrementCollaborateur(edition?.collaborateur, enregistrerLigne, () => setEdition(null));
@@ -57,12 +64,14 @@ export function PageCollaborateurs() {
             Ajouter un collaborateur
           </Bouton>
         </div>
-        <FiltresCollaborateurs filtres={filtres} changer={(modif) => setFiltres((actuels) => ({ ...actuels, ...modif }))} />
+        <FiltresCollaborateurs filtres={filtres} changer={(modif) => modifierParametres(avecPremierePage(modif))} />
       </div>
 
       <TableauCollaborateurs
         lignes={lignesFiltrees}
         actions={actions}
+        etat={etatTableauUrl(parametres, modifierParametres)}
+        filtreActif={filtres.recherche !== "" || filtres.service !== "" || filtres.statut !== "tous"}
         messageVide={lignes?.length === 0 ? "Aucun collaborateur pour le moment." : "Aucun collaborateur ne correspond à votre recherche."}
       />
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { ChartColumn } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { ActiviteJour } from "@/types";
 import { formaterJourCourt, formaterMontantCompact } from "@/lib/format";
@@ -53,7 +54,7 @@ export function GraphiqueTransactions({ activite, chargement }: ProprietesGraphi
       {chargement ? (
         <Squelette className="h-70 w-full" />
       ) : estVide ? (
-        <EtatVide message="Aucune opération sur les 7 derniers jours." />
+        <EtatVide icone={ChartColumn} message="Aucune opération sur les 7 derniers jours." />
       ) : (
         <>
           {/* Unité de l'axe vertical, au-dessus plutôt que sur l'axe où elle chevauchait les graduations. */}

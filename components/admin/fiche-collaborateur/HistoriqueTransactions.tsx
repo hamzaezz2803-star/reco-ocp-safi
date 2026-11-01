@@ -1,10 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { FileDown } from "lucide-react";
+import { CalendarX, FileDown, ReceiptText } from "lucide-react";
 import { useTable } from "@tanstack/react-table";
 import type { CollaborateurPublic, Transaction } from "@/types";
 import { exporterReleveCollaborateur, nomFichierReleve } from "@/lib/releve-collaborateur";
+import { avecPremierePage, etatTableauUrl } from "@/lib/useEtatTableauUrl";
+import { useParametresUrl } from "@/lib/useParametresUrl";
 import { telechargerFichier } from "@/lib/telechargement";
 import { Bouton } from "@/components/ui/Bouton";
 import { Carte } from "@/components/ui/Carte";
@@ -16,15 +18,11 @@ import { colonnesHistorique, COLONNES_MONTANTS } from "./colonnesHistorique";
 import {
   BarreFiltresHistorique,
   filtrerHistorique,
-  FILTRES_HISTORIQUE_INITIAUX,
+  lireFiltresHistorique,
+  PARAMETRES_HISTORIQUE,
   periodeInvalide,
   type FiltresHistorique,
 } from "./FiltresHistorique";
-
-const ETAT_INITIAL = {
-  pagination: { pageIndex: 0, pageSize: 10 },
-  sorting: [{ id: "date", desc: true }],
-};
 
 interface ProprietesHistorique {
   collaborateur: CollaborateurPublic;
@@ -35,7 +33,9 @@ interface ProprietesHistorique {
 export function HistoriqueTransactions({ collaborateur, solde, transactions }: ProprietesHistorique) {
   const notifications = useNotifications();
   const session = useSessionCourante();
-  const [filtres, setFiltres] = useState<FiltresHistorique>(FILTRES_HISTORIQUE_INITIAUX);
+  // Période, type, tri et page vivent dans l'URL de la fiche.
+  const [parametres, modifierParametres] = useParametresUrl(PARAMETRES_HISTORIQUE);
+  const filtres = useMemo(() => lireFiltresHistorique(parametres), [parametres]);
   const [exportEnCours, setExportEnCours] = useState(false);
   const filtrees = useMemo(() => filtrerHistorique(transactions, filtres), [transactions, filtres]);
   const table = useTable({
@@ -43,8 +43,12 @@ export function HistoriqueTransactions({ collaborateur, solde, transactions }: P
     columns: colonnesHistorique,
     data: filtrees,
     getRowId: (transaction) => transaction.id,
-    initialState: ETAT_INITIAL,
+    ...etatTableauUrl(parametres, modifierParametres),
   });
+
+  function changerFiltres({ dateDebut, dateFin, type }: Partial<FiltresHistorique>) {
+    modifierParametres(avecPremierePage({ du: dateDebut, au: dateFin, type }));
+  }
 
   // Exporte toutes les lignes filtrées (pas seulement la page affichée), dans l'ordre du tri.
   async function exporter() {
@@ -83,12 +87,13 @@ export function HistoriqueTransactions({ collaborateur, solde, transactions }: P
       }
     >
       <div className="mb-4">
-        <BarreFiltresHistorique filtres={filtres} changer={(modif) => setFiltres((actuels) => ({ ...actuels, ...modif }))} />
+        <BarreFiltresHistorique filtres={filtres} changer={changerFiltres} />
       </div>
       <TableauDonnees
         table={table}
         chargement={false}
         colonnesADroite={COLONNES_MONTANTS}
+        iconeVide={transactions.length === 0 ? ReceiptText : CalendarX}
         messageVide={
           transactions.length === 0 ? "Aucune transaction pour ce collaborateur." : "Aucune transaction sur cette période."
         }

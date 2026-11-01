@@ -1,4 +1,4 @@
-import { Trash2 } from "lucide-react";
+import { ScrollText, Trash2 } from "lucide-react";
 import { formaterHeure } from "@/lib/format";
 import { Bouton } from "@/components/ui/Bouton";
 import { Carte } from "@/components/ui/Carte";
@@ -32,7 +32,7 @@ export function JournalEnvois({ entrees, vider }: ProprietesJournalEnvois) {
       }
     >
       {entrees.length === 0 ? (
-        <EtatVide message="Aucun envoi pendant cette session." />
+        <EtatVide icone={ScrollText} message="Aucun envoi pendant cette session. Les rechargements simulés apparaîtront ici." />
       ) : (
         <div className="-mx-4 overflow-x-auto sm:-mx-5">
           <table className="w-full min-w-180 text-left text-sm">

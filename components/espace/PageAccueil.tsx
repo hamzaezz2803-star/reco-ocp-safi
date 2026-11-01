@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowDownLeft, ArrowRight, ShoppingBag } from "lucide-react";
+import { ArrowDownLeft, ArrowRight, ReceiptText, ShoppingBag } from "lucide-react";
 import type { Transaction } from "@/types";
 import { cleJour } from "@/lib/dates";
 import { formaterDateHeure, formaterMontant, formaterNombre } from "@/lib/format";
 import { EtatVide } from "@/components/ui/EtatVide";
+import { TitrePage } from "@/components/ui/TitrePage";
 import { MessageErreur } from "@/components/ui/MessageErreur";
 import { useSessionCourante } from "@/components/protection/ContexteSession";
 import { CarteSolde } from "./CarteSolde";
@@ -35,7 +36,7 @@ export function PageAccueil() {
 
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="text-2xl font-semibold text-texte">Bonjour {prenom ?? nom} !</h1>
+      <TitrePage>Bonjour {prenom ?? nom} !</TitrePage>
       <CarteSolde solde={compte?.solde ?? null} />
 
       <div className="grid grid-cols-2 gap-3">
@@ -69,7 +70,7 @@ export function PageAccueil() {
         {compte === null ? (
           <SqueletteOperations nombre={NOMBRE_DERNIERES} />
         ) : operations.length === 0 ? (
-          <EtatVide message="Aucune opération pour le moment. Vos rechargements et dépenses apparaîtront ici." />
+          <EtatVide icone={ReceiptText} message="Aucune opération pour le moment. Vos rechargements et dépenses apparaîtront ici." />
         ) : (
           <ListeOperations operations={operations.slice(0, NOMBRE_DERNIERES)} />
         )}
