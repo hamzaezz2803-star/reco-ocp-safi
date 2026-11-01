@@ -7,6 +7,7 @@ import { getSession } from "@/lib/api";
 import { CHEMIN_CONNEXION } from "@/lib/navigation";
 import { EcranChargement } from "@/components/ui/EcranChargement";
 import { ContexteMiseAJourSession, ContexteSession } from "./ContexteSession";
+import { DeconnexionAutomatique } from "./DeconnexionAutomatique";
 
 interface ProprietesProtectionPage {
   typeSession: TypeSession;
@@ -34,7 +35,10 @@ export function ProtectionPage({ typeSession, children }: ProprietesProtectionPa
   if (session === null) return <EcranChargement message="Vérification de votre session..." />;
   return (
     <ContexteMiseAJourSession value={setSession}>
-      <ContexteSession value={session}>{children}</ContexteSession>
+      <ContexteSession value={session}>
+        {children}
+        <DeconnexionAutomatique />
+      </ContexteSession>
     </ContexteMiseAJourSession>
   );
 }

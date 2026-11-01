@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { IdCard, ShieldCheck, type LucideIcon } from "lucide-react";
 import type { TypeSession } from "@/types";
 import { getSession, loginAdmin, loginCollaborateur } from "@/lib/api";
 import { cheminAccueil, cheminApresConnexion } from "@/lib/navigation";
 import { Logo } from "@/components/ui/Logo";
+import { BandeauDeconnexion } from "./BandeauDeconnexion";
 import { FormulaireConnexion } from "./FormulaireConnexion";
 
 interface Onglet {
@@ -52,6 +53,9 @@ export function PageConnexion() {
         <p className="mt-2 text-sm text-texte-secondaire">
           Consultez votre solde en MAD, ou gérez les soldes des collaborateurs d&apos;OCP Safi.
         </p>
+        <Suspense fallback={null}>
+          <BandeauDeconnexion />
+        </Suspense>
 
         <div className="mt-6 rounded-xl border border-bordure bg-surface p-5 shadow-sm sm:p-6">
           <div role="tablist" aria-label="Type de compte" className="grid grid-cols-2 gap-1 rounded-lg bg-fond p-1">

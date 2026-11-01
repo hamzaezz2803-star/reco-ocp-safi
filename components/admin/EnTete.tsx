@@ -6,6 +6,7 @@ import { BoutonDeconnexion } from "@/components/BoutonDeconnexion";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useSessionCourante } from "@/components/protection/ContexteSession";
 import { libelleRole, titrePage } from "./liens-admin";
+import { RechercheRapide } from "./recherche-rapide/RechercheRapide";
 
 interface ProprietesEnTete {
   menuOuvert: boolean;
@@ -35,6 +36,7 @@ export function EnTete({ menuOuvert, ouvrirMenu }: ProprietesEnTete) {
         <p className="text-sm font-medium text-texte">{nom}</p>
         <p className="text-xs text-texte-secondaire">{libelleRole(role)}</p>
       </div>
+      <RechercheRapide />
       <ThemeToggle />
       <BoutonDeconnexion />
     </header>
