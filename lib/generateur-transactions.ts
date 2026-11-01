@@ -67,12 +67,15 @@ function debutDuJour(): Date {
   return aujourdHui;
 }
 
+// Période couverte : aujourd'hui et les jours précédents, sans jamais dépasser l'heure actuelle.
 function tirerDates(aleatoire: Aleatoire, nombre: number, reference: Date): Date[] {
+  const maintenant = Date.now();
   const dates: Date[] = [];
   for (let i = 0; i < nombre; i++) {
     const date = new Date(reference);
-    date.setUTCDate(date.getUTCDate() - entierEntre(aleatoire, 1, NOMBRE_JOURS));
+    date.setUTCDate(date.getUTCDate() - entierEntre(aleatoire, 0, NOMBRE_JOURS - 1));
     date.setUTCHours(entierEntre(aleatoire, 7, 18), entierEntre(aleatoire, 0, 59));
+    if (date.getTime() > maintenant) date.setUTCDate(date.getUTCDate() - 1);
     dates.push(date);
   }
   return dates.sort((a, b) => a.getTime() - b.getTime());
