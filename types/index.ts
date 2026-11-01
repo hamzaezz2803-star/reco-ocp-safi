@@ -71,3 +71,81 @@ export interface Session {
   // Présent uniquement pour une session admin.
   role?: RoleAdmin;
 }
+
+// Versions sans mot de passe : les seules renvoyées aux pages.
+export type CollaborateurPublic = Omit<Collaborateur, "motDePasse">;
+export type UtilisateurPublic = Omit<Utilisateur, "motDePasse">;
+
+export interface ResultatConnexion {
+  session: Session;
+  doitChangerMotDePasse: boolean;
+}
+
+export type NouveauCollaborateur = Pick<Collaborateur, "matricule" | "nom" | "prenom" | "service"> &
+  Partial<Pick<Collaborateur, "actif">>;
+
+export type ModificationCollaborateur = Partial<Pick<Collaborateur, "nom" | "prenom" | "service" | "actif">>;
+
+export type NouvelUtilisateur = Pick<Utilisateur, "email" | "nom" | "role" | "motDePasse">;
+
+export type ModificationUtilisateur = Partial<Pick<Utilisateur, "nom" | "role" | "actif">>;
+
+export interface FiltresTransactions {
+  matricule?: string;
+  type?: TypeTransaction;
+  source?: SourceTransaction;
+  // Dates ISO incluses (AAAA-MM-JJ ou date complète).
+  dateDebut?: string;
+  dateFin?: string;
+  // Recherche libre sur le libellé ou la référence.
+  recherche?: string;
+}
+
+export type FiltresMesTransactions = Omit<FiltresTransactions, "matricule">;
+
+export interface OperationCredit {
+  // Identifiant envoyé par RECO : garantit qu'un même crédit n'est appliqué qu'une fois.
+  transactionId: string;
+  matricule: string;
+  montant: number;
+  libelle?: string;
+}
+
+export interface ResultatCredit {
+  transaction: Transaction;
+  // Vrai si RECO a renvoyé un crédit déjà appliqué : le solde n'a pas bougé.
+  dejaTraite: boolean;
+}
+
+export interface OperationDebit {
+  matricule: string;
+  montant: number;
+  libelle: string;
+}
+
+export interface Statistiques {
+  nombreCollaborateurs: number;
+  collaborateursActifs: number;
+  soldeTotal: number;
+  soldeMoyen: number;
+  totalCredits30Jours: number;
+  totalDebits30Jours: number;
+  nombreTransactions30Jours: number;
+}
+
+export type CodeErreur =
+  | "NON_AUTHENTIFIE"
+  | "ACCES_REFUSE"
+  | "IDENTIFIANTS_INVALIDES"
+  | "COMPTE_DESACTIVE"
+  | "MOT_DE_PASSE_INCORRECT"
+  | "MOT_DE_PASSE_INVALIDE"
+  | "MATRICULE_INCONNU"
+  | "MATRICULE_EXISTANT"
+  | "UTILISATEUR_INCONNU"
+  | "EMAIL_EXISTANT"
+  | "EMAIL_INVALIDE"
+  | "CHAMPS_INVALIDES"
+  | "MONTANT_INVALIDE"
+  | "SOLDE_INSUFFISANT"
+  | "ACTION_INTERDITE";
