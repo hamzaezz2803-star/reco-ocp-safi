@@ -1,7 +1,10 @@
 @import "tailwindcss";
 
+/* Mode sombre piloté par la classe "dark" sur <html> (voir lib/theme.ts). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Palette OCP : vert sobre, utilisée via les classes Tailwind (bg-primaire, text-texte...).
-   Le thème est choisi par l'attribut data-theme de <html> (voir lib/theme.ts). */
+   Les valeurs sombres s'appliquent quand <html> porte la classe "dark". */
 :root {
   color-scheme: light;
   --fond: #f4f7f5;
@@ -18,7 +21,7 @@
   --erreur-bordure: #fecdca;
 }
 
-:root[data-theme="sombre"] {
+:root.dark {
   color-scheme: dark;
   --fond: #0e1411;
   --surface: #161f1a;

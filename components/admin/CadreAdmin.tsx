@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { useSidebarReduite } from "@/lib/useSidebarReduite";
 import { BarreLaterale } from "./BarreLaterale";
 import { EnTete } from "./EnTete";
 
 // Structure commune des pages admin : barre latérale à gauche, en-tête et contenu à droite.
 export function CadreAdmin({ children }: { children: ReactNode }) {
   const [menuOuvert, setMenuOuvert] = useState(false);
+  const { reduite, basculerReduite } = useSidebarReduite();
   const fermerMenu = () => setMenuOuvert(false);
 
   // La touche Échap ferme le menu mobile.
@@ -21,7 +23,12 @@ export function CadreAdmin({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-1">
-      <BarreLaterale ouverteSurMobile={menuOuvert} fermer={fermerMenu} />
+      <BarreLaterale
+        ouverteSurMobile={menuOuvert}
+        fermer={fermerMenu}
+        reduite={reduite}
+        basculerReduite={basculerReduite}
+      />
       {menuOuvert && (
         <div aria-hidden className="fixed inset-0 z-30 bg-black/40 md:hidden" onClick={fermerMenu} />
       )}

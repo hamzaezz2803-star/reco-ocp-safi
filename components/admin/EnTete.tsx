@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import { BoutonDeconnexion } from "@/components/BoutonDeconnexion";
-import { BasculeTheme } from "@/components/ui/BasculeTheme";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useSessionCourante } from "@/components/protection/ContexteSession";
 import { libelleRole, titrePage } from "./liens-admin";
 
@@ -35,7 +35,7 @@ export function EnTete({ menuOuvert, ouvrirMenu }: ProprietesEnTete) {
         <p className="text-sm font-medium text-texte">{nom}</p>
         <p className="text-xs text-texte-secondaire">{libelleRole(role)}</p>
       </div>
-      <BasculeTheme />
+      <ThemeToggle />
       <BoutonDeconnexion />
     </header>
   );

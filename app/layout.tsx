@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // data-theme est posé par le script avant l'hydratation : React ne doit pas le signaler.
+    // La classe "dark" est posée par le script avant l'hydratation : React ne doit pas le signaler.
     <html lang="fr" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_THEME_INITIAL }} />
