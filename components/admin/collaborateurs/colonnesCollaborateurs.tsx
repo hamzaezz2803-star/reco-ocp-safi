@@ -1,30 +1,12 @@
 import Link from "next/link";
 import { Pencil, Power, PowerOff } from "lucide-react";
-import {
-  createColumnHelper,
-  createPaginatedRowModel,
-  createSortedRowModel,
-  rowPaginationFeature,
-  rowSortingFeature,
-  sortFn_alphanumeric,
-  sortFn_basic,
-  sortFn_text,
-  tableFeatures,
-} from "@tanstack/react-table";
+import { createColumnHelper } from "@tanstack/react-table";
 import { formaterDateHeure, formaterMontant } from "@/lib/format";
+import type { FonctionnalitesTableau } from "@/components/ui/tableau/fonctionnalites";
 import { BadgeStatut } from "./BadgeStatut";
 import type { LigneCollaborateur } from "./useCollaborateurs";
 
-// Tri et pagination faits dans le navigateur : la liste complète est déjà chargée.
-export const fonctionnalitesTableau = tableFeatures({
-  rowSortingFeature,
-  sortedRowModel: createSortedRowModel(),
-  rowPaginationFeature,
-  paginatedRowModel: createPaginatedRowModel(),
-  sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text, basic: sortFn_basic },
-});
-
-const helper = createColumnHelper<typeof fonctionnalitesTableau, LigneCollaborateur>();
+const helper = createColumnHelper<FonctionnalitesTableau, LigneCollaborateur>();
 
 export function cheminCollaborateur(matricule: string): string {
   return `/admin/collaborateurs/${encodeURIComponent(matricule)}`;

@@ -8,11 +8,16 @@ function initiales(nom: string): string {
     .join("");
 }
 
-export function Avatar({ nom }: { nom: string }) {
+const TAILLES = {
+  normale: "size-9 text-sm",
+  grande: "size-14 text-lg",
+};
+
+export function Avatar({ nom, taille = "normale" }: { nom: string; taille?: keyof typeof TAILLES }) {
   return (
     <span
       aria-hidden
-      className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primaire text-sm font-semibold text-primaire-texte"
+      className={`flex shrink-0 items-center justify-center rounded-full bg-primaire font-semibold text-primaire-texte ${TAILLES[taille]}`}
     >
       {initiales(nom)}
     </span>

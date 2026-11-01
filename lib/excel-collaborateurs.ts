@@ -1,10 +1,9 @@
-// Lecture et génération des fichiers Excel de collaborateurs, entièrement dans le navigateur.
-// exceljs est chargé à la demande : il n'alourdit pas les pages qui ne l'utilisent pas.
+// Lecture et génération des fichiers Excel de collaborateurs.
 import type { LigneImportCollaborateur } from "@/types";
 import { SERVICES } from "@/types";
+import { chargerExcel, TYPE_XLSX } from "./excel";
 import { normaliserTexte } from "./recherche";
 
-const TYPE_XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 const COLONNES = [
   { cle: "matricule", entete: "matricule" },
   { cle: "nom", entete: "nom" },
@@ -16,11 +15,6 @@ type CleColonne = (typeof COLONNES)[number]["cle"];
 
 // Erreur de structure du fichier : son message s'affiche tel quel à l'utilisateur.
 export class ErreurFichierExcel extends Error {}
-
-async function chargerExcel() {
-  const { Workbook } = await import("exceljs");
-  return Workbook;
-}
 
 // Repère chaque colonne par son en-tête (ligne 1), sans tenir compte de la casse ni des accents.
 function repererColonnes(entetes: string[]): Record<CleColonne, number> {

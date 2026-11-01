@@ -49,6 +49,13 @@ export function formaterJourLong(cleJour: string): string {
   return FORMAT_JOUR_LONG.format(dateDepuisCle(cleJour));
 }
 
+const FORMAT_MOIS = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric" });
+
+// « novembre 2026 »
+export function formaterMois(date: Date): string {
+  return FORMAT_MOIS.format(date);
+}
+
 export function libelleTypeTransaction(type: TypeTransaction): string {
   return type === "CREDIT" ? "Crédit" : "Débit";
 }
