@@ -35,7 +35,13 @@ export function CadreEspace({ children }: { children: ReactNode }) {
       <div className="flex min-h-screen flex-1 flex-col">
         <header className="sticky top-0 z-20 border-b border-bordure bg-surface">
           <div className="mx-auto flex h-16 w-full max-w-3xl items-center gap-3 px-4">
-            <Logo />
+            {/* Sur mobile, logo seul : la place va au prénom et aux boutons. */}
+            <div className="sm:hidden">
+              <Logo compact />
+            </div>
+            <div className="hidden sm:block">
+              <Logo />
+            </div>
             <div className="flex flex-1 justify-center">
               <NavigationEspace position="haut" />
             </div>
