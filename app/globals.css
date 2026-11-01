@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
+/* Palette OCP : vert sobre, utilisée via les classes Tailwind (bg-primaire, text-texte...). */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --fond: #f4f7f5;
+  --surface: #ffffff;
+  --texte: #17221c;
+  --texte-secondaire: #56665d;
+  --bordure: #d3ddd7;
+  --primaire: #00843d;
+  --primaire-survol: #006b31;
+  --primaire-texte: #ffffff;
+  --primaire-doux: #e5f3eb;
+  --erreur: #b42318;
+  --erreur-fond: #fef3f2;
+  --erreur-bordure: #fecdca;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --fond: #0e1411;
+    --surface: #161f1a;
+    --texte: #e6eee9;
+    --texte-secondaire: #9aaba1;
+    --bordure: #2a3730;
+    --primaire: #34b86f;
+    --primaire-survol: #4cc883;
+    --primaire-texte: #08170f;
+    --primaire-doux: #12301f;
+    --erreur: #f97066;
+    --erreur-fond: #2c1412;
+    --erreur-bordure: #5a231e;
   }
 }
 
+@theme inline {
+  --color-fond: var(--fond);
+  --color-surface: var(--surface);
+  --color-texte: var(--texte);
+  --color-texte-secondaire: var(--texte-secondaire);
+  --color-bordure: var(--bordure);
+  --color-primaire: var(--primaire);
+  --color-primaire-survol: var(--primaire-survol);
+  --color-primaire-texte: var(--primaire-texte);
+  --color-primaire-doux: var(--primaire-doux);
+  --color-erreur: var(--erreur);
+  --color-erreur-fond: var(--erreur-fond);
+  --color-erreur-bordure: var(--erreur-bordure);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
 }
