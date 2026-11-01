@@ -46,5 +46,10 @@ export function useCollaborateurs() {
     });
   }, []);
 
-  return { lignes, erreur, recharger, enregistrerLigne };
+  // Après un crédit ou un débit : seul le solde de la ligne change.
+  const mettreAJourSolde = useCallback((matricule: string, solde: number) => {
+    setLignes((actuelles) => actuelles?.map((l) => (l.matricule === matricule ? { ...l, solde } : l)) ?? actuelles);
+  }, []);
+
+  return { lignes, erreur, recharger, enregistrerLigne, mettreAJourSolde };
 }

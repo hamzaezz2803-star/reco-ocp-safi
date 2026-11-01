@@ -105,7 +105,8 @@ export async function crediter(operation: OperationCredit): Promise<ResultatCred
     if (dejaRecue !== undefined) return { transaction: dejaRecue, dejaTraite: true };
 
     verifierMontant(operation.montant);
-    trouverCollaborateur(donnees, operation.matricule);
+    // Un compte désactivé ne reçoit plus de rechargement : RECO est prévenu par l'erreur.
+    if (!trouverCollaborateur(donnees, operation.matricule).actif) throw new ErreurApi("COMPTE_DESACTIVE");
     const transaction = appliquerOperation(donnees, {
       matricule: operation.matricule,
       type: "CREDIT",
