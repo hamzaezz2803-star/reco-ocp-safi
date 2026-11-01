@@ -56,6 +56,8 @@ export function GraphiqueTransactions({ activite, chargement }: ProprietesGraphi
         <EtatVide message="Aucune opération sur les 7 derniers jours." />
       ) : (
         <>
+          {/* Unité de l'axe vertical, au-dessus plutôt que sur l'axe où elle chevauchait les graduations. */}
+          <p aria-hidden className="mb-1 text-xs text-texte-secondaire">Montants en MAD</p>
           <div aria-hidden className="h-70 w-full">
             <ResponsiveContainer width="100%" height={HAUTEUR_GRAPHIQUE}>
               <BarChart data={versPoints(activite)} barGap={2} margin={{ top: 8, right: 8, bottom: 0, left: 8 }}>
@@ -73,7 +75,6 @@ export function GraphiqueTransactions({ activite, chargement }: ProprietesGraphi
                   axisLine={false}
                   tickLine={false}
                   width={56}
-                  label={{ value: "MAD", position: "insideTopLeft", offset: -4, fill: "var(--texte-secondaire)", fontSize: 12 }}
                 />
                 <Tooltip
                   cursor={{ fill: "var(--primaire-doux)", opacity: 0.6 }}
@@ -89,6 +90,8 @@ export function GraphiqueTransactions({ activite, chargement }: ProprietesGraphi
                     fill={serie.couleur}
                     radius={[4, 4, 0, 0]}
                     maxBarSize={28}
+                    // Pas d'animation d'entrée : les règles du projet limitent les animations.
+                    isAnimationActive={false}
                   />
                 ))}
               </BarChart>

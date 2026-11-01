@@ -26,7 +26,7 @@ export function InfobulleJour({ actif, point }: { actif?: boolean; point?: Point
 
   return (
     <div className="flex min-w-56 flex-col gap-1.5 rounded-lg border border-bordure bg-surface px-3 py-2 text-xs shadow-lg">
-      <p className="font-medium capitalize text-texte">{formaterJourLong(point.jour)}</p>
+      <p className="font-medium text-texte first-letter:uppercase">{formaterJourLong(point.jour)}</p>
       <LigneDetail
         couleur="var(--graphique-credit)"
         libelle="Rechargements"
