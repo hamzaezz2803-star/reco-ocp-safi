@@ -1,9 +1,9 @@
-import { CarteBienvenue } from "@/components/CarteBienvenue";
+import { TableauDeBord } from "@/components/admin/tableau-de-bord/TableauDeBord";
 
 // Rendu seulement après vérification de la session dans le navigateur :
 // Next.js ne peut pas valider la navigation instantanée de ce segment.
 export const instant = false;
 
 export default function Page() {
-  return <CarteBienvenue titre="Espace administrateur" />;
+  return <TableauDeBord />;
 }
