@@ -5,6 +5,7 @@ import type {
   ResultatCredit,
   SourceTransaction,
   Transaction,
+  TransactionDetaillee,
   TypeTransaction,
 } from "@/types";
 import { exigerAdmin, trouverCollaborateur } from "./acces";
@@ -31,11 +32,18 @@ function correspondAuxFiltres(transaction: Transaction, filtres: FiltresTransact
   );
 }
 
-// Les plus récentes en premier.
+// Les plus récentes en premier, tronquées à `limite` si elle est fournie.
 export function filtrerTransactions(transactions: Transaction[], filtres: FiltresTransactions): Transaction[] {
-  return transactions
+  const triees = transactions
     .filter((transaction) => correspondAuxFiltres(transaction, filtres))
     .sort((a, b) => b.date.localeCompare(a.date));
+  return filtres.limite === undefined ? triees : triees.slice(0, Math.max(0, filtres.limite));
+}
+
+function ajouterNomCollaborateur(donnees: Donnees, transaction: Transaction): TransactionDetaillee {
+  const collaborateur = donnees.collaborateurs.find((c) => c.matricule === transaction.matricule);
+  const nomCollaborateur = collaborateur ? `${collaborateur.prenom} ${collaborateur.nom}` : "Collaborateur inconnu";
+  return { ...transaction, nomCollaborateur };
 }
 
 function prochainNumero(transactions: Transaction[]): string {
@@ -77,11 +85,11 @@ function appliquerOperation(donnees: Donnees, operation: NouvelleOperation): Tra
   return transaction;
 }
 
-export async function getTransactions(filtres: FiltresTransactions = {}): Promise<Transaction[]> {
+export async function getTransactions(filtres: FiltresTransactions = {}): Promise<TransactionDetaillee[]> {
   await attendre();
   const donnees = lireDonnees();
   exigerAdmin(donnees);
-  return filtrerTransactions(donnees.transactions, filtres);
+  return filtrerTransactions(donnees.transactions, filtres).map((t) => ajouterNomCollaborateur(donnees, t));
 }
 
 // Simule le webhook RECO (déclenché ici par un admin). Si RECO renvoie un

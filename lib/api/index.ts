@@ -19,7 +19,8 @@ export {
   modifierCollaborateur,
   reinitialiserMotDePasse,
 } from "./collaborateurs";
-export { getSolde, getSoldes, getStats } from "./soldes";
+export { getSolde, getSoldes } from "./soldes";
+export { getStats } from "./statistiques";
 export { crediter, debiter, getTransactions } from "./transactions";
 export { ajouterUtilisateur, getUtilisateurs, modifierUtilisateur } from "./utilisateurs";
 export { getMesTransactions, getMonSolde } from "./espace-collaborateur";

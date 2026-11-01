@@ -99,6 +99,13 @@ export interface FiltresTransactions {
   dateFin?: string;
   // Recherche libre sur le libellé ou la référence.
   recherche?: string;
+  // Nombre maximum de résultats (les plus récents).
+  limite?: number;
+}
+
+// Transaction vue par un admin : enrichie du nom du collaborateur (jointure faite par l'API).
+export interface TransactionDetaillee extends Transaction {
+  nomCollaborateur: string;
 }
 
 export type FiltresMesTransactions = Omit<FiltresTransactions, "matricule">;
@@ -123,14 +130,27 @@ export interface OperationDebit {
   libelle: string;
 }
 
+export interface TotalOperations {
+  nombre: number;
+  montant: number;
+}
+
+export interface ActiviteJour {
+  // Jour local au format AAAA-MM-JJ.
+  jour: string;
+  credits: TotalOperations;
+  debits: TotalOperations;
+}
+
 export interface Statistiques {
   nombreCollaborateurs: number;
   collaborateursActifs: number;
   soldeTotal: number;
   soldeMoyen: number;
-  totalCredits30Jours: number;
-  totalDebits30Jours: number;
-  nombreTransactions30Jours: number;
+  creditsDuJour: TotalOperations;
+  debitsDuJour: TotalOperations;
+  // Du plus ancien au plus récent, aujourd'hui compris.
+  activite7Jours: ActiviteJour[];
 }
 
 export type CodeErreur =
