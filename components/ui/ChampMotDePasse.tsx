@@ -7,6 +7,7 @@ import { ChampTexte } from "./ChampTexte";
 interface ProprietesChampMotDePasse extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
   id: string;
   libelle: string;
+  erreur?: string;
 }
 
 export function ChampMotDePasse(proprietes: ProprietesChampMotDePasse) {

@@ -6,7 +6,7 @@ import type { Session, TypeSession } from "@/types";
 import { getSession } from "@/lib/api";
 import { CHEMIN_CONNEXION } from "@/lib/navigation";
 import { EcranChargement } from "@/components/ui/EcranChargement";
-import { ContexteSession } from "./ContexteSession";
+import { ContexteMiseAJourSession, ContexteSession } from "./ContexteSession";
 
 interface ProprietesProtectionPage {
   typeSession: TypeSession;
@@ -32,5 +32,9 @@ export function ProtectionPage({ typeSession, children }: ProprietesProtectionPa
   }, [router, typeSession]);
 
   if (session === null) return <EcranChargement message="Vérification de votre session..." />;
-  return <ContexteSession value={session}>{children}</ContexteSession>;
+  return (
+    <ContexteMiseAJourSession value={setSession}>
+      <ContexteSession value={session}>{children}</ContexteSession>
+    </ContexteMiseAJourSession>
+  );
 }
