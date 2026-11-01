@@ -62,7 +62,11 @@ function ContenuFiche({ matricule }: { matricule: string }) {
             apresModification={appliquerCollaborateur}
           />
           <CarteSolde solde={etat.donnees.solde} transactions={etat.donnees.transactions} />
-          <HistoriqueTransactions matricule={matricule} transactions={etat.donnees.transactions} />
+          <HistoriqueTransactions
+            collaborateur={etat.donnees.collaborateur}
+            solde={etat.donnees.solde.solde}
+            transactions={etat.donnees.transactions}
+          />
         </div>
       )}
     </div>
