@@ -5,8 +5,10 @@ import { SERVICES } from "@/types";
 import { Bouton } from "@/components/ui/Bouton";
 import { ChampSelection } from "@/components/ui/ChampSelection";
 import { ChampTexte } from "@/components/ui/ChampTexte";
+import { MessageErreur } from "@/components/ui/MessageErreur";
 import { Modale } from "@/components/ui/Modale";
 import type { LigneCollaborateur } from "./useCollaborateurs";
+import type { EchecEnregistrement } from "./useEnregistrementCollaborateur";
 import { validerFormulaire, type ErreursFormulaire, type FormulaireCollaborateur } from "./validationCollaborateur";
 
 const OPTIONS_SERVICES = SERVICES.map((service) => ({ valeur: service, libelle: service }));
@@ -17,8 +19,8 @@ interface ProprietesModaleCollaborateur {
   collaborateur?: LigneCollaborateur;
   matriculesExistants: ReadonlySet<string>;
   fermer: () => void;
-  // Lève une erreur pour la laisser affichée ; renvoie les erreurs de champ venues de l'API.
-  enregistrer: (formulaire: FormulaireCollaborateur) => Promise<ErreursFormulaire | void>;
+  // Ne renvoie rien en cas de succès ; sinon les erreurs à afficher dans la modale.
+  enregistrer: (formulaire: FormulaireCollaborateur) => Promise<EchecEnregistrement | void>;
 }
 
 // Monté à l'ouverture (clé différente à chaque fois) : le formulaire repart de zéro.
@@ -31,6 +33,7 @@ export function ModaleCollaborateur({ collaborateur, matriculesExistants, fermer
     service: collaborateur?.service ?? "",
   });
   const [erreurs, setErreurs] = useState<ErreursFormulaire>({});
+  const [erreurGenerale, setErreurGenerale] = useState<string | null>(null);
   const [enCours, setEnCours] = useState(false);
 
   function changer(champ: keyof FormulaireCollaborateur, valeur: string) {
@@ -46,9 +49,11 @@ export function ModaleCollaborateur({ collaborateur, matriculesExistants, fermer
     if (Object.keys(erreursLocales).length > 0) return;
 
     setEnCours(true);
-    const erreursApi = await enregistrer(formulaire);
+    setErreurGenerale(null);
+    const echec = await enregistrer(formulaire);
     setEnCours(false);
-    if (erreursApi) setErreurs(erreursApi);
+    if (echec?.champs) setErreurs(echec.champs);
+    if (echec?.message) setErreurGenerale(echec.message);
   }
 
   const proprietesChamp = (champ: keyof FormulaireCollaborateur) => ({
@@ -94,6 +99,7 @@ export function ModaleCollaborateur({ collaborateur, matriculesExistants, fermer
           optionVide="Choisir un service"
           options={OPTIONS_SERVICES}
         />
+        {erreurGenerale && <MessageErreur message={erreurGenerale} />}
         {!estModification && (
           <p className="text-xs text-texte-secondaire">
             Le collaborateur démarre avec un solde de 0,00 MAD. Son mot de passe initial est son matricule, à changer à la

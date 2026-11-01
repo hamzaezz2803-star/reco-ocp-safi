@@ -88,7 +88,7 @@ export function creerColonnes(actions: ActionsLigne) {
     helper.accessor("solde", {
       header: "Solde",
       sortFn: "basic",
-      cell: (info) => <span className="block text-right tabular-nums">{formaterMontant(info.getValue())}</span>,
+      cell: (info) => <span className="block whitespace-nowrap text-right tabular-nums">{formaterMontant(info.getValue())}</span>,
     }),
     helper.accessor("actif", { header: "Statut", sortFn: "basic", cell: (info) => <BadgeStatut actif={info.getValue()} /> }),
     // Chaîne vide pour « jamais connecté » : trié avant toute date en ordre croissant.

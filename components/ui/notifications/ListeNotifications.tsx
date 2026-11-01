@@ -14,6 +14,7 @@ interface ProprietesListeNotifications {
 }
 
 // Zone toujours présente dans la page : les lecteurs d'écran annoncent chaque nouvelle notification.
+// Une modale ouverte passe au-dessus : les erreurs d'une modale s'affichent donc dans la modale.
 export function ListeNotifications({ notifications, retirer }: ProprietesListeNotifications) {
   return (
     <div

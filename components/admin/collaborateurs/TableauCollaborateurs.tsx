@@ -59,7 +59,7 @@ export function TableauCollaborateurs({ lignes, actions, messageVide }: Propriet
                       key={entete.id}
                       scope="col"
                       aria-sort={tri ? ARIA_TRI[tri] : undefined}
-                      className={`px-3 py-2 font-medium ${entete.column.id === "solde" ? "text-right" : ""}`}
+                      className={`whitespace-nowrap px-3 py-2 font-medium ${entete.column.id === "solde" ? "text-right" : ""}`}
                     >
                       {entete.column.getCanSort() ? (
                         <button
