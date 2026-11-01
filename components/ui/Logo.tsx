@@ -1,15 +1,22 @@
-import { Wallet } from "lucide-react";
+import Image from "next/image";
 
-// `compact` n'affiche que l'icône, pour les espaces étroits.
+// Proportions du fichier public/logo-ocp.png (522 × 478).
+const LARGEUR_LOGO = 44;
+const HAUTEUR_LOGO = 40;
+
+// `compact` n'affiche que le logo, pour les espaces étroits.
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primaire text-primaire-texte">
-        <Wallet className="size-5" aria-hidden />
-      </span>
-      {compact ? (
-        <span className="sr-only">Reco Solde, OCP Safi</span>
-      ) : (
+      <Image
+        src="/logo-ocp.png"
+        alt={compact ? "OCP, Reco Solde" : "OCP"}
+        width={LARGEUR_LOGO}
+        height={HAUTEUR_LOGO}
+        priority
+        className="shrink-0"
+      />
+      {!compact && (
         <div className="leading-tight">
           <p className="font-semibold text-texte">Reco Solde</p>
           <p className="text-sm text-texte-secondaire">OCP Safi</p>

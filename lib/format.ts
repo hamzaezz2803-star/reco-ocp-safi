@@ -49,7 +49,20 @@ export function formaterJourLong(cleJour: string): string {
   return FORMAT_JOUR_LONG.format(dateDepuisCle(cleJour));
 }
 
-const FORMAT_MOIS = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric" });
+const FORMAT_DATE = new Intl.DateTimeFormat("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
+const FORMAT_HEURE = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit" });
+
+// « 01/11/2026 »
+export function formaterDate(date: Date): string {
+  return FORMAT_DATE.format(date);
+}
+
+// « 10:45 »
+export function formaterHeure(date: Date): string {
+  return FORMAT_HEURE.format(date);
+}
+
+const FORMAT_MOIS =new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric" });
 
 // « novembre 2026 »
 export function formaterMois(date: Date): string {
